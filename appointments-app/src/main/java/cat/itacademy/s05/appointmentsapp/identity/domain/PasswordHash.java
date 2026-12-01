@@ -7,5 +7,6 @@ public record PasswordHash(
         if(value == null) {
             throw new IllegalArgumentException("PasswordHash value must not be NULL");
         }
+        value = value;
     }
 }
