@@ -7,7 +7,7 @@ public record UserAccountId(
 ) {
     public UserAccountId {
         if(value == null) {
-            throw new IllegalArgumentException("Value must not be NULL");
+            throw new IllegalArgumentException("UserAccountId value must not be NULL");
         }
     }
 }
