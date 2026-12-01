@@ -32,12 +32,16 @@ class EmailTest {
         assertThrows(IllegalArgumentException.class, ()-> new Email(String.format("%s@test.com", longValue)));
     }
 
-    // Wrong format
+
     @Test
     void invalidFormatShouldThrowException() {
         assertThrows(IllegalArgumentException.class, ()-> new Email("wrongFormatEmail"));
     }
 
+    @Test
+    void emailGetsNormalizedInConstruction() {
+        Email testEmail = new Email("  Email@Test.COM ");
 
-
+        assertEquals("email@test.com", testEmail.value());
+    }
 }
