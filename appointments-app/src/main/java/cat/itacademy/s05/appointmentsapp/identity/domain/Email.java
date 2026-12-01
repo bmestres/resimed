@@ -4,8 +4,9 @@ package cat.itacademy.s05.appointmentsapp.identity.domain;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-public record Email(String value) {
-
+public record Email(
+        String value
+) {
     private static final int MAX_EMAIL_LENGTH = 254;
     private static final Pattern EMAIL_FORMAT = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
