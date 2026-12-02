@@ -7,6 +7,8 @@ public record PasswordHash(
         if(value == null) {
             throw new IllegalArgumentException("PasswordHash value must not be NULL");
         }
-        value = value;
+        if(value.isBlank()) {
+            throw new IllegalArgumentException("PasswordHash value must not be empty");
+        }
     }
 }
