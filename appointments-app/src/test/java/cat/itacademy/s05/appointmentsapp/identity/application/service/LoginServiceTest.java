@@ -61,7 +61,7 @@ class LoginServiceTest {
     }
 
     @Test
-    void loginWithUnknownEmailShouldReturnExceptionAndNeverCallIssue() {
+    void loginWithUnknownEmailShouldThrowExceptionAndNeverCallIssue() {
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.empty());
         assertThrows(InvalidCredentialsException.class, ()-> this.loginService.login(this.loginCommand));
         verify(this.accessTokenIssuerMock, never()).issue(any(), any());
@@ -87,11 +87,7 @@ class LoginServiceTest {
         assertThrows(InvalidCredentialsException.class, ()-> this.loginService.login(this.loginCommand));
         verify(this.passwordHasherMock, never()).matches(any(), any());
     }
-
-    @Test
-    void loginWithNullPassWordHashShouldNotCallMatches() {
-    }
-
+    
     @Test
     void loginWithWrongPasswordShouldThrowExceptionAndNeverCallIssue() {
 
