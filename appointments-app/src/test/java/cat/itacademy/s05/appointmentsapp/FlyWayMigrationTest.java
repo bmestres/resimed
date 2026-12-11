@@ -12,7 +12,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@Import(TestcontainersConfiguration.class)
+@Import(TestcontainersConfig.class)
 @SpringBootTest
 @ActiveProfiles("test")
 public class FlyWayMigrationTest {

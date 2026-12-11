@@ -1,7 +1,7 @@
 # ADR 0001: Authentication and session mechanism for people
 
 - **Status:** Accepted
-- **Date:** 2026-11-18 (accepted 2026-12-03)
+- **Date:** 2026-11-18 (accepted 2026-12-03, point 3 amended 2026-12-10)
 - **Scope:** Staff, Referents and administrators. Origins (client systems) are out of scope: they use opaque API keys, see "Origins" below.
 
 ## Context
@@ -21,10 +21,11 @@ The backend is a stateless Spring Boot service (containers on ECS Fargate). The 
    - **Rotation with reuse detection:** using a refresh token returns a new one and marks the old one as used. If an already-used token is presented again, the whole family is revoked.
    - Sent as an `HttpOnly`, `Secure` cookie, `Path=/auth/refresh`, `SameSite=Strict` (or `Lax`). This requires the SPA and the API to share the same registrable domain (for example `app.example.com` and `api.example.com`). The refresh endpoint also requires a custom header, as a second CSRF defence.
 3. **Revocation: the database is checked on every request.**
-   - A JWT cannot be revoked before it expires, so the 1-hour lifetime is **not** the revocation window. A request filter loads the user and checks: user active, Care Home active (staff), role unchanged, connection state (for Care Home access to appointments).
+   - A JWT cannot be revoked before it expires, so the 1-hour lifetime is **not** the revocation window. A custom JWT authentication converter loads the user through a port and checks: user active, Care Home active (staff), role unchanged. It runs after the token's signature and expiry are validated, so no separate filter is needed.
+   - Connection state (for Care Home access to appointments) is checked in the use case, because it depends on the resident being requested and the converter only sees the token.
    - Deactivating a user, a Care Home, or ending a connection takes effect on the next request. It also revokes the user's refresh token families.
    - Cost: one cheap indexed lookup per request. Acceptable at this scale; a cache with explicit invalidation can be added later if needed.
-   - The filter builds the request's authorities from the loaded user, not from the token. If the stored role differs from the `role` claim, the request is rejected with `401`, so the client refreshes and gets a token that matches.
+   - The converter builds the request's authorities from the loaded user, not from the token. If any of its checks fails, it throws an `AuthenticationException` and the request is rejected with `401`. When the stored role differs from the `role` claim, the client refreshes and gets a token that matches.
 4. **Password hashing: bcrypt**, through Spring Security's `DelegatingPasswordEncoder`.
    - Strength (cost) 12. Passwords are limited to 72 bytes by bcrypt: validate the maximum length and reject longer ones instead of silently truncating.
    - Stored with the `{bcrypt}` prefix, so migrating to Argon2id later is possible without breaking existing passwords (re-hash on next successful login).
@@ -47,7 +48,7 @@ Origins authenticate with an opaque API key (`Authorization: Bearer ...`). The o
 
 ## Consequences
 
-- One extra table (`refresh_token`) and a request filter that hits the database.
+- One extra table (`refresh_token`) and a user lookup in the database on every authenticated request.
 - The SPA must call `/auth/refresh` when the access token expires and handle a failed refresh by sending the user to login.
 - Frontend and API must share a registrable domain in every environment (local development included, using a proxy or a shared host name).
 - Rotation with reuse detection means two tabs refreshing at the same time must be handled carefully (short grace window or a single refresh coordinator in the SPA).

@@ -1,0 +1,25 @@
+package cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence;
+
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
+import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
+
+import java.util.Optional;
+
+public class UserAccountPersistenceAdapter implements UserAccountPort {
+
+    private final UserAccountJpaRepository repository;
+
+    public UserAccountPersistenceAdapter(UserAccountJpaRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public Optional<UserAccount> findByEmail(Email email) {
+
+        var userAccountJpaEntity = repository.findByEmail(email.value());
+
+        return userAccountJpaEntity
+                .map(entity-> UserAccountMapper.toDomain(entity));
+    }
+}
