@@ -45,7 +45,7 @@ public class IdentityConfig {
         }
 
     @Bean
-    LoginUseCase LoginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    LoginUseCase loginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
         return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
         }
     }

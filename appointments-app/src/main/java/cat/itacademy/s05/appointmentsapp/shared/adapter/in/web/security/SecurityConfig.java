@@ -3,6 +3,7 @@ package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -50,7 +51,10 @@ public class SecurityConfig {
                 .httpBasic(httpBasic-> httpBasic.disable())
                 .sessionManagement(sessionManagement-> sessionManagement
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize-> authorize.anyRequest().denyAll())
+                .authorizeHttpRequests(authorize-> authorize
+                        .requestMatchers(HttpMethod.POST, "/auth/login")
+                        .permitAll()
+                        .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth-> oauth.
                         authenticationEntryPoint(authenticationEntryPoint).
                         accessDeniedHandler(accessDeniedHandler).

@@ -1,5 +1,6 @@
 package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web;
 
+import cat.itacademy.s05.appointmentsapp.identity.application.InvalidCredentialsException;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -20,6 +21,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleAuthentication(AuthenticationException e) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.UNAUTHORIZED, "Authentication required"
+        );
+    }
+
+    @ExceptionHandler
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException e) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, e.getMessage()
         );
     }
 
