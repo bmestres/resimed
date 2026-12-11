@@ -36,3 +36,6 @@ build/
 
 ### Claude ###
 CLAUDE.md
+
+### Documentation ###
+*.epub

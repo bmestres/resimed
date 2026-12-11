@@ -1,5 +1,6 @@
 package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security;
 
+import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -10,6 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.startsWith;
@@ -26,6 +28,9 @@ class SecurityConfigTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private LoginUseCase loginUseCase;
 
     @Test
     void requestWithoutTokenShouldReturnUnauthorized() throws Exception {

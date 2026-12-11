@@ -57,3 +57,6 @@ issues.json
 ### OS ###
 .DS_Store
 Thumbs.db
+
+### Documentation ###
+*.epub

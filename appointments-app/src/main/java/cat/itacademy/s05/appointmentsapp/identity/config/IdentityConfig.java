@@ -2,9 +2,24 @@ package cat.itacademy.s05.appointmentsapp.identity.config;
 
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.PasswordHasherAdapter;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
+import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
+import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+
+import java.time.Clock;
+import java.util.Map;
 
 @Configuration
 public class IdentityConfig {
@@ -13,4 +28,25 @@ public class IdentityConfig {
     UserAccountPort userAccountPort(UserAccountJpaRepository userAccountJpaRepository) {
         return new UserAccountPersistenceAdapter(userAccountJpaRepository);
     }
-}
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new DelegatingPasswordEncoder("bcrypt", Map.of("bcrypt", new BCryptPasswordEncoder(12)));
+    }
+
+    @Bean
+    PasswordHasherPort passwordHasherPort(PasswordEncoder passwordEncoder) {
+        return new PasswordHasherAdapter(passwordEncoder);
+    }
+
+    @Bean
+    AccessTokenIssuerPort accessTokenIssuerPort(JwtEncoder jwtEncoder, Clock clock, IdGeneratorPort idGeneratorPort) {
+        return new JwtAccessTokenIssuer(jwtEncoder, clock, idGeneratorPort);
+        }
+
+    @Bean
+    LoginUseCase loginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+        return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
+        }
+    }
+
