@@ -1,5 +1,6 @@
 package cat.itacademy.s05.appointmentsapp.identity.config;
 
+import cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security.ActiveUserJwtConverter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
@@ -9,13 +10,15 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTok
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
-import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 
 import java.time.Clock;
@@ -42,11 +45,16 @@ public class IdentityConfig {
     @Bean
     AccessTokenIssuerPort accessTokenIssuerPort(JwtEncoder jwtEncoder, Clock clock, IdGeneratorPort idGeneratorPort) {
         return new JwtAccessTokenIssuer(jwtEncoder, clock, idGeneratorPort);
-        }
+    }
 
     @Bean
     LoginUseCase loginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
         return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
-        }
     }
+
+    @Bean
+    Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountPort userAccountPort) {
+        return new ActiveUserJwtConverter(userAccountPort);
+    }
+}
 
