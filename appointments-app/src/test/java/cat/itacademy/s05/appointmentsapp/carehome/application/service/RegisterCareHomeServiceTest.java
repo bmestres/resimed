@@ -2,7 +2,7 @@ package cat.itacademy.s05.appointmentsapp.carehome.application.service;
 
 import cat.itacademy.s05.appointmentsapp.carehome.application.CareHomeNameAlreadyExistsException;
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeCommand;
-import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomePort;
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHome;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
@@ -25,7 +25,7 @@ import static org.mockito.Mockito.*;
 class RegisterCareHomeServiceTest {
 
     @Mock
-    CareHomePort careHomePort;
+    CareHomeRepository careHomePort;
 
     @Mock
     IdGeneratorPort idGenerator;

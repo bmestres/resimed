@@ -1,7 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security;
 
 
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import org.springframework.core.convert.converter.Converter;
@@ -17,9 +17,9 @@ import java.util.UUID;
 
 public class ActiveUserJwtConverter implements Converter<Jwt, AbstractAuthenticationToken> {
 
-    private final UserAccountPort userAccountPort;
+    private final UserAccountRepository userAccountPort;
 
-    public ActiveUserJwtConverter(UserAccountPort userAccountPort) {
+    public ActiveUserJwtConverter(UserAccountRepository userAccountPort) {
         this.userAccountPort = userAccountPort;
     }
 

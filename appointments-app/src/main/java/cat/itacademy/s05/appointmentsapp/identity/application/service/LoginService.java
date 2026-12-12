@@ -7,7 +7,7 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCa
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IssuedAccessToken;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 
@@ -15,11 +15,11 @@ import java.util.Optional;
 
 public class LoginService implements LoginUseCase {
 
-    private final UserAccountPort userAccount;
+    private final UserAccountRepository userAccount;
     private final PasswordHasherPort passwordHasher;
     private final AccessTokenIssuerPort accessTokenIssuer;
 
-    public LoginService(UserAccountPort userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    public LoginService(UserAccountRepository userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
 
         checkInputData(userAccount, passwordHasher, accessTokenIssuer);
 
@@ -56,7 +56,7 @@ public class LoginService implements LoginUseCase {
         return new LoginResult(issuedAccessToken.value(), issuedAccessToken.expiresAt());
     }
 
-    private static void checkInputData(UserAccountPort userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    private static void checkInputData(UserAccountRepository userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
         if(userAccount == null) {
             throw new IllegalArgumentException("User Account must not be NULL");
         }

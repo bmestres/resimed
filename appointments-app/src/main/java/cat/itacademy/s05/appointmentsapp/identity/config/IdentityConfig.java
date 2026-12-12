@@ -8,7 +8,7 @@ import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.PasswordH
 import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
@@ -28,7 +28,7 @@ import java.util.Map;
 public class IdentityConfig {
 
     @Bean
-    UserAccountPort userAccountPort(UserAccountJpaRepository userAccountJpaRepository) {
+    UserAccountRepository userAccountPort(UserAccountJpaRepository userAccountJpaRepository) {
         return new UserAccountPersistenceAdapter(userAccountJpaRepository);
     }
 
@@ -48,12 +48,12 @@ public class IdentityConfig {
     }
 
     @Bean
-    LoginUseCase loginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    LoginUseCase loginUseCase(UserAccountRepository userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
         return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
     }
 
     @Bean
-    Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountPort userAccountPort) {
+    Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountRepository userAccountPort) {
         return new ActiveUserJwtConverter(userAccountPort);
     }
 }

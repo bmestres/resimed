@@ -6,7 +6,7 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginResul
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IssuedAccessToken;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
@@ -36,7 +36,7 @@ class LoginServiceTest {
     private LoginCommand loginCommand;
 
     @Mock
-    private UserAccountPort userAccountPortMock;
+    private UserAccountRepository userAccountPortMock;
     @Mock
     private PasswordHasherPort passwordHasherMock;
     @Mock

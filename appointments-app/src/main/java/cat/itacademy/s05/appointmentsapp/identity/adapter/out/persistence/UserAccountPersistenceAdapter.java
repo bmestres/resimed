@@ -1,13 +1,13 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence;
 
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 
 import java.util.Optional;
 
-public class UserAccountPersistenceAdapter implements UserAccountPort {
+public class UserAccountPersistenceAdapter implements UserAccountRepository {
 
     private final UserAccountJpaRepository repository;
 
