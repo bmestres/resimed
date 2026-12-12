@@ -28,6 +28,7 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class LoginServiceTest {
+
     private static final String RAW_PASSWORD = "123456789";
     private static final String PASSWORD_HASH = "PasswordHash";
     private LoginService loginService;
