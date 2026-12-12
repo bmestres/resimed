@@ -48,8 +48,8 @@ class UserAccountPersistenceAdapterTest {
                 this.isActive,
                 this.createdAt);
 
-        entityManager.persistAndFlush(userAccountEntity);
-        entityManager.clear();
+        this.entityManager.persistAndFlush(userAccountEntity);
+        this.entityManager.clear();
 
         var expectedAccount = UserAccount.recreate(
                 new UserAccountId(id),
@@ -60,13 +60,14 @@ class UserAccountPersistenceAdapterTest {
                 this.createdAt
         );
 
-        var allegedAccount = userAccountPersistenceAdapter.findByEmail(this.email);
+        var currentAccount = this.userAccountPersistenceAdapter.findByEmail(this.email);
 
-        assertThat(allegedAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
+        assertThat(currentAccount).isNotEmpty();
+        assertThat(currentAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
     }
 
     @Test
-    void findEmailWithUnexistingEmailShouldReturnNothing() {
+    void findEmailWithNonExistingEmailShouldReturnNothing() {
 
         var userAccountEntity = new UserAccountJpaEntity(
                 this.id,
@@ -76,10 +77,10 @@ class UserAccountPersistenceAdapterTest {
                 this.isActive,
                 this.createdAt
         );
-        entityManager.persistAndFlush(userAccountEntity);
-        entityManager.clear();
+        this.entityManager.persistAndFlush(userAccountEntity);
+        this.entityManager.clear();
 
-        var allegedAccount = userAccountPersistenceAdapter.findByEmail(new Email("unexisting@email.com"));
+        var allegedAccount = this.userAccountPersistenceAdapter.findByEmail(new Email("unexisting@email.com"));
 
         assertThat(allegedAccount).isEmpty();
     }
@@ -96,10 +97,10 @@ class UserAccountPersistenceAdapterTest {
                 this.createdAt
         );
 
-        entityManager.persistAndFlush(userAccountEntity);
-        entityManager.clear();
+        this.entityManager.persistAndFlush(userAccountEntity);
+        this.entityManager.clear();
 
-        var currentAccount = userAccountPersistenceAdapter.findById(new UserAccountId(this.id));
+        var currentAccount = this.userAccountPersistenceAdapter.findById(new UserAccountId(this.id));
 
         var expectedAccount = UserAccount.recreate(
                 new UserAccountId(id),
@@ -110,6 +111,29 @@ class UserAccountPersistenceAdapterTest {
                 this.createdAt
         );
 
+        assertThat(currentAccount).isNotEmpty();
         assertThat(currentAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
+    }
+    
+    @Test
+    void findByIdWithNonExistingIdShouldReturnNothing() {
+
+        var userAccountEntity = new UserAccountJpaEntity(
+                this.id,
+                this.email.value(),
+                this.rawPasswordHash,
+                this.role,
+                this.isActive,
+                this.createdAt
+        );
+
+        this.entityManager.persistAndFlush(userAccountEntity);
+        this.entityManager.clear();
+
+        var nonExistentId = new UserAccountId(UUID.randomUUID());
+
+        var currentUserAccount = this.userAccountPersistenceAdapter.findById(nonExistentId);
+
+        assertThat(currentUserAccount).isEmpty();
     }
 }
