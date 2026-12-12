@@ -12,14 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UserAccountTest {
+    private final Instant testCreatedAt = Instant.parse("1970-01-01T00:00:00Z");
+    private final Role testRole = Role.REFERENT;
+    private final PasswordHash testPasswordHash = new PasswordHash("testPasswordHash");
+    private final Email testEmail = new Email("test@email.com");
+    private final UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
 
     @Test
     void createShouldReturnExpectedInstance() {
-
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        Role testRole = Role.REFERENT;
-        Instant testCreatedAt = Instant.now();
 
         UserAccount testUserAccount = UserAccount.create(testUserAccountId, testEmail, testRole, testCreatedAt);
 
@@ -32,15 +32,8 @@ class UserAccountTest {
     @Test
     void recreateShouldReturnExpectedInstance() {
 
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        PasswordHash testPasswordHash = new PasswordHash("testPasswordHash");
-        Role testRole = Role.REFERENT;
-        boolean testActive = true;
-        Instant testCreatedAt = Instant.now();
-
         UserAccount testUserAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
-                testRole, testActive, testCreatedAt);
+                testRole, true, testCreatedAt);
 
         assertThat(testUserAccount.getId()).isEqualTo(testUserAccountId);
         assertThat(testUserAccount.getEmail()).isEqualTo(testEmail);
@@ -53,11 +46,6 @@ class UserAccountTest {
     @Test
     void canLogInReturnsFalseIfInactiveAndNullPasswordHash() {
 
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        Role testRole = Role.REFERENT;
-        Instant testCreatedAt = Instant.now();
-
         UserAccount inactiveAndNoPasswordAccount = UserAccount.create(testUserAccountId, testEmail, testRole, testCreatedAt);
 
         assertFalse(inactiveAndNoPasswordAccount.canLogIn());
@@ -65,12 +53,6 @@ class UserAccountTest {
 
     @Test
     void canLogInReturnsFalseIfInactive() {
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        Role testRole = Role.REFERENT;
-        Instant testCreatedAt = Instant.now();
-
-        PasswordHash testPasswordHash = new PasswordHash("PasswordHashTest");
 
         UserAccount inactiveAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
                 testRole, false, testCreatedAt);
@@ -81,11 +63,6 @@ class UserAccountTest {
     @Test
     void canLogInReturnsFalseIfNoPassword() {
 
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        Role testRole = Role.REFERENT;
-        Instant testCreatedAt = Instant.now();
-
         UserAccount noPasswordAccount = UserAccount.recreate(testUserAccountId, testEmail, null,
                 testRole, true, testCreatedAt);
 
@@ -95,16 +72,36 @@ class UserAccountTest {
     @Test
     void canLogInReturnsTrueIfActiveAndPasswordHash() {
 
-        UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
-        Email testEmail = new Email("test@email.com");
-        Role testRole = Role.REFERENT;
-        Instant testCreatedAt = Instant.now();
-
-        PasswordHash testPasswordHash = new PasswordHash("PasswordHashTest");
-
         UserAccount allowedToLogInAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
                 testRole, true, testCreatedAt);
 
         assertTrue(allowedToLogInAccount.canLogIn());
+    }
+
+    @Test
+    void canAuthenticateAsShouldReturnTrueWithActiveAccountAndMatchingRoles() {
+
+        var canAuthenticateAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash, testRole, true, testCreatedAt);
+
+        assertTrue(canAuthenticateAccount.canAuthenticateAs(testRole));
+    }
+
+    @Test
+    void canAuthenticateAsShouldReturnFalseWithNonMatchingRole() {
+
+        var canAuthenticateAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash, testRole, true, testCreatedAt);
+
+        var nonMatchingRole = Role.STAFF;
+
+        assertFalse(canAuthenticateAccount.canAuthenticateAs(nonMatchingRole));
+    }
+
+    @Test
+    void canAuthenticateShouldReturnFalseWithInactiveAccountAndMatchingRoles() {
+
+        UserAccount inactiveAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
+                testRole, false, testCreatedAt);
+
+        assertFalse(inactiveAccount.canAuthenticateAs(this.testRole));
     }
 }
