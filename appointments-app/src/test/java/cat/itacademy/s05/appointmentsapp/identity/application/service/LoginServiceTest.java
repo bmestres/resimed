@@ -49,7 +49,6 @@ class LoginServiceTest {
     }
 
     private UserAccount makeUserAccount(boolean active, PasswordHash passwordHash) {
-
         return UserAccount.recreate(
                 new UserAccountId(UUID.randomUUID()),
                 this.email,

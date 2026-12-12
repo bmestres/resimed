@@ -6,6 +6,7 @@ import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -30,66 +31,72 @@ class UserAccountPersistenceAdapterTest {
     @Autowired
     private TestEntityManager entityManager;
 
-    @Test
-    void findByEmailWithExistingEmailShouldReturnStoredUserAccount() {
+    private final UUID id = UUID.randomUUID();
+    private final Email email = new Email("test@email.com");
+    private final String rawPasswordHash = "PasswordHash";
+    private final Role role = Role.STAFF;
+    private final boolean isActive = true;
+    private final Instant createdAt = Instant.parse("1970-01-01T00:00:00Z");
+    private UserAccountJpaEntity userAccountEntity;
+    private UserAccount expectedAccount;
 
-        var id = UUID.randomUUID();
-        var email = new Email("test@email.com");
-        var rawPasswordHash = "PasswordHash";
-        var role = Role.STAFF;
-        var isActive = true;
-        var createdAt = Instant.parse("1970-01-01T00:00:00Z");
+    @BeforeEach
+    void setup() {
 
-        var userAccountEntity = new UserAccountJpaEntity(
-                id,
-                email.value(),
-                rawPasswordHash,
-                role,
-                isActive,
-                createdAt
+        this.userAccountEntity = new UserAccountJpaEntity(
+                this.id,
+                this.email.value(),
+                this.rawPasswordHash,
+                this.role,
+                this.isActive,
+                this.createdAt);
+
+        this.entityManager.persistAndFlush(userAccountEntity);
+        this.entityManager.clear();
+
+        this.expectedAccount = UserAccount.recreate(
+                new UserAccountId(this.id),
+                this.email,
+                new PasswordHash(this.rawPasswordHash),
+                this.role,
+                this.isActive,
+                this.createdAt
         );
-
-        entityManager.persistAndFlush(userAccountEntity);
-        entityManager.clear();
-
-        var expectedAccount = UserAccount.recreate(
-                new UserAccountId(id),
-                email,
-                new PasswordHash(rawPasswordHash),
-                role,
-                isActive,
-                createdAt
-        );
-
-        var allegedAccount = userAccountPersistenceAdapter.findByEmail(email);
-
-        assertThat(allegedAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
     }
 
     @Test
-    void findEmailWithUnexistingEmailShouldReturnNothing() {
+    void findByEmailWithExistingEmailShouldReturnStoredUserAccount() {
 
-        var id = UUID.randomUUID();
-        var email = new Email("test@email.com");
-        var rawPasswordHash = "PasswordHash";
-        var role = Role.STAFF;
-        var isActive = true;
-        var createdAt = Instant.parse("1970-01-01T00:00:00Z");
+        var currentAccount = this.userAccountPersistenceAdapter.findByEmail(this.email);
 
-        var userAccountEntity = new UserAccountJpaEntity(
-                id,
-                email.value(),
-                rawPasswordHash,
-                role,
-                isActive,
-                createdAt
-        );
+        assertThat(currentAccount).isNotEmpty();
+        assertThat(currentAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
+    }
 
-        entityManager.persistAndFlush(userAccountEntity);
-        entityManager.clear();
+    @Test
+    void findByEmailWithNonExistingEmailShouldReturnNothing() {
 
-        var allegedAccount = userAccountPersistenceAdapter.findByEmail(new Email("unexisting@email.com"));
+        var allegedAccount = this.userAccountPersistenceAdapter.findByEmail(new Email("unexisting@email.com"));
 
         assertThat(allegedAccount).isEmpty();
+    }
+
+    @Test
+    void findByIdWithExistingIdShouldReturnStoredUserAccount() {
+
+        var currentAccount = this.userAccountPersistenceAdapter.findById(new UserAccountId(this.id));
+
+        assertThat(currentAccount).isNotEmpty();
+        assertThat(currentAccount.get()).usingRecursiveComparison().isEqualTo(expectedAccount);
+    }
+
+    @Test
+    void findByIdWithNonExistingIdShouldReturnNothing() {
+
+        var nonExistentId = new UserAccountId(UUID.randomUUID());
+
+        var currentUserAccount = this.userAccountPersistenceAdapter.findById(nonExistentId);
+
+        assertThat(currentUserAccount).isEmpty();
     }
 }

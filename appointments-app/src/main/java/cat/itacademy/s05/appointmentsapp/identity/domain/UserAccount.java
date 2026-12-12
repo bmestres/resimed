@@ -10,9 +10,9 @@ public class UserAccount {
 
     private final UserAccountId id;
     private final Email email;
-    private PasswordHash passwordHash;
+    private final PasswordHash passwordHash;
     private final Role role;
-    private boolean active;
+    private final boolean active;
     private final Instant createdAt;
 
     private UserAccount(UserAccountId id, Email email, PasswordHash passwordHash,
@@ -63,6 +63,10 @@ public class UserAccount {
 
     public boolean canLogIn() {
         return this.active && this.passwordHash != null;
+    }
+
+    public boolean canAuthenticateAs(Role claimedRole) {
+        return this.active && this.role == claimedRole;
     }
 
     @Override
