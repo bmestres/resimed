@@ -2,7 +2,13 @@ spring:
   docker:
     compose:
       enabled: true
-
+  jmx:
+    enabled: true
+management:
+  endpoints:
+    jmx:
+      exposure:
+        include: beans,mappings
 logging:
   level:
     cat.itacademy.s05.appointmentsapp: debug
