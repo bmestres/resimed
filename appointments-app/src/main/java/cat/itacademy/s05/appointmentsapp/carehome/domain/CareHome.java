@@ -36,7 +36,7 @@ public class CareHome {
         return createdAt;
     }
 
-    public static CareHome register(CareHomeId id, String name, Instant createdAt) {
+    public static CareHome create(CareHomeId id, String name, Instant createdAt) {
         return new CareHome(id, name, true, createdAt);
     }
 

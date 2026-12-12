@@ -13,10 +13,10 @@ class CareHomeTest {
     private final Instant validCreatedAt = Instant.parse("1970-01-01T00:00:00Z");
 
     @Test
-    void registerWithValidParametersReturnsAnActiveCareHome() {
+    void createWithValidParametersReturnsAnActiveCareHome() {
 
         String validName = "Valid Name";
-        var currentCareHome = CareHome.register(validId, validName, validCreatedAt);
+        var currentCareHome = CareHome.create(validId, validName, validCreatedAt);
 
         assertEquals(validId, currentCareHome.getId());
         assertEquals(validName, currentCareHome.getName());
@@ -25,9 +25,9 @@ class CareHomeTest {
     }
 
     @Test
-    void registerWithInvalidNameShouldThrowException() {
+    void createWithInvalidNameShouldThrowException() {
 
-        assertThrows(IllegalArgumentException.class, ()-> CareHome.register(validId, "  ", validCreatedAt));
+        assertThrows(IllegalArgumentException.class, ()-> CareHome.create(validId, "  ", validCreatedAt));
 
     }
 
