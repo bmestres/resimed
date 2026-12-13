@@ -15,7 +15,7 @@ import java.util.Optional;
 
 public class LoginService implements LoginUseCase {
 
-    private final UserAccountRepository userAccount;
+    private final UserAccountRepository userAccountRepository;
     private final PasswordHasherPort passwordHasher;
     private final AccessTokenIssuerPort accessTokenIssuer;
 
@@ -23,7 +23,7 @@ public class LoginService implements LoginUseCase {
 
         checkInputData(userAccount, passwordHasher, accessTokenIssuer);
 
-        this.userAccount = userAccount;
+        this.userAccountRepository = userAccount;
         this.passwordHasher = passwordHasher;
         this.accessTokenIssuer = accessTokenIssuer;
     }
@@ -31,7 +31,7 @@ public class LoginService implements LoginUseCase {
     @Override
     public LoginResult login(LoginCommand loginCommand) {
 
-        Optional<UserAccount> allegedUserAccount = this.userAccount.findByEmail(loginCommand.email());
+        Optional<UserAccount> allegedUserAccount = this.userAccountRepository.findByEmail(loginCommand.email());
 
         if(allegedUserAccount.isEmpty()) {
             throw new InvalidCredentialsException();

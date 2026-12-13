@@ -1,7 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.config;
 
 import cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security.ActiveUserJwtConverter;
-import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountDao;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.PasswordHasherAdapter;
@@ -28,8 +28,8 @@ import java.util.Map;
 public class IdentityConfig {
 
     @Bean
-    UserAccountRepository userAccountPort(UserAccountJpaRepository userAccountJpaRepository) {
-        return new UserAccountPersistenceAdapter(userAccountJpaRepository);
+    UserAccountRepository userAccountPort(UserAccountDao userAccountDao) {
+        return new UserAccountPersistenceAdapter(userAccountDao);
     }
 
     @Bean

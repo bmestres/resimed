@@ -9,16 +9,16 @@ import java.util.Optional;
 
 public class UserAccountPersistenceAdapter implements UserAccountRepository {
 
-    private final UserAccountJpaRepository repository;
+    private final UserAccountDao dao;
 
-    public UserAccountPersistenceAdapter(UserAccountJpaRepository repository) {
-        this.repository = repository;
+    public UserAccountPersistenceAdapter(UserAccountDao dao) {
+        this.dao = dao;
     }
 
     @Override
     public Optional<UserAccount> findByEmail(Email email) {
 
-        var userAccountJpaEntity = repository.findByEmail(email.value());
+        var userAccountJpaEntity = dao.findByEmail(email.value());
 
         return userAccountJpaEntity
                 .map(entity-> UserAccountMapper.toDomain(entity));
@@ -27,7 +27,7 @@ public class UserAccountPersistenceAdapter implements UserAccountRepository {
     @Override
     public Optional<UserAccount> findById(UserAccountId id) {
 
-        var userAccountJpaEntity = repository.findById(id.value());
+        var userAccountJpaEntity = dao.findById(id.value());
 
         return userAccountJpaEntity
                 .map(entity-> UserAccountMapper.toDomain(entity));
