@@ -13,6 +13,7 @@ logging:
   level:
     cat.itacademy.s05.appointmentsapp: debug
     org.hibernate.SQL: debug
+    org.springframework.security: TRACE
 
 resimed:
   security:

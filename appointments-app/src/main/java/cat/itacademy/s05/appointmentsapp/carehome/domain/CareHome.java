@@ -5,6 +5,7 @@ import java.util.Objects;
 
 public class CareHome {
 
+    private static final int MAX_NAME_LENGTH = 100;
     private final CareHomeId id;
     private final String name;
     private final boolean active;
@@ -66,6 +67,11 @@ public class CareHome {
         if(name.isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
         }
+
+        if(name.length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("Name must not excede 100 characters");
+        }
+
         if(createdAt == null) {
             throw new IllegalArgumentException("Created at must not be NULL");
         }

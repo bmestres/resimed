@@ -34,13 +34,15 @@ public class SecurityConfig {
                 .csrf(csrf-> csrf.disable())
                 .formLogin(form-> form.disable())
                 .httpBasic(httpBasic-> httpBasic.disable())
-                .sessionManagement(sessionManagement-> sessionManagement
+                .sessionManagement(
+                        sessionManagement-> sessionManagement
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize-> authorize
-                        .requestMatchers(HttpMethod.POST, "/auth/login")
-                        .permitAll()
+                .authorizeHttpRequests(
+                        authorize-> authorize
+                        .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .anyRequest().denyAll())
-                .oauth2ResourceServer(oauth-> oauth.
+                .oauth2ResourceServer(
+                        oauth-> oauth.
                         authenticationEntryPoint(authenticationEntryPoint).
                         accessDeniedHandler(accessDeniedHandler).
                         jwt(jwtConfigurer -> jwtConfigurer.jwtAuthenticationConverter(jwtAuthenticationConverter)))
