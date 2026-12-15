@@ -10,6 +10,7 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTok
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
+import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,6 +24,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 
 import java.time.Clock;
 import java.util.Map;
+import java.util.UUID;
 
 @Configuration
 public class IdentityConfig {
@@ -48,8 +50,13 @@ public class IdentityConfig {
     }
 
     @Bean
-    LoginUseCase loginUseCase(UserAccountRepository userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
-        return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
+    LoginUseCase loginUseCase(UserAccountRepository userAccountPort,
+                              PasswordHasherPort passwordHasher,
+                              AccessTokenIssuerPort accessTokenIssuer,
+                              PasswordEncoder passwordEncoder) {
+        return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer, new PasswordHash(
+                passwordEncoder.encode(UUID.randomUUID().toString())
+        ));
     }
 
     @Bean

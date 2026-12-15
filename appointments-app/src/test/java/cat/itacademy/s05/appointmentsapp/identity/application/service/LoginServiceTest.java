@@ -42,9 +42,11 @@ class LoginServiceTest {
     @Mock
     private AccessTokenIssuerPort accessTokenIssuerMock;
 
+    private static final PasswordHash DUMMY_PASSWORD_HASH = new PasswordHash("{bcrypt}dummy");
+
     @BeforeEach
     void setup() {
-        this.loginService = new LoginService(userAccountPortMock, passwordHasherMock, accessTokenIssuerMock);
+        this.loginService = new LoginService(userAccountPortMock, passwordHasherMock, accessTokenIssuerMock, DUMMY_PASSWORD_HASH);
         this.email = new Email("email@test.org");
         this.loginCommand = new LoginCommand(this.email, RAW_PASSWORD);
     }
@@ -61,34 +63,36 @@ class LoginServiceTest {
     }
 
     @Test
-    void loginWithUnknownEmailShouldThrowExceptionAndNeverCallIssue() {
+    void loginWithUnknownEmailShouldThrowExceptionAndCheckDummyHash() {
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.empty());
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
         verify(this.accessTokenIssuerMock, never()).issue(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
     @Test
-    void loginWithInactiveAccountShouldThrowExceptionAndNeverCallMatches() {
+    void loginWithInactiveAccountShouldThrowExceptionAndCheckDummyHash() {
 
         UserAccount inactiveAccount = makeUserAccount(false, new PasswordHash(PASSWORD_HASH));
 
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(inactiveAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
-        verify(this.passwordHasherMock, never()).matches(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
+
     @Test
-    void loginWithNullPasswordHashShouldThrowExceptionAndNeverCallMatches() {
+    void loginWithNullPasswordHashShouldThrowExceptionAndCheckDummyHash() {
 
         UserAccount activeAccount = makeUserAccount(true, null);
 
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(activeAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
-        verify(this.passwordHasherMock, never()).matches(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
     @Test
-    void loginWithWrongPasswordShouldThrowExceptionAndNeverCallIssue() {
+    void loginWithWrongPasswordShouldThrowExceptionAndCheckRealHash() {
 
         PasswordHash passwordHash = new PasswordHash(PASSWORD_HASH);
         UserAccount activeAccount = makeUserAccount(true, passwordHash);
@@ -96,6 +100,7 @@ class LoginServiceTest {
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(activeAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
         verify(this.accessTokenIssuerMock, never()).issue(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, passwordHash);
     }
 
     @Test

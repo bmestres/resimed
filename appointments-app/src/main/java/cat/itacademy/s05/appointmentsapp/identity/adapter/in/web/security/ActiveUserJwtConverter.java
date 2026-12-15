@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 
-public class ActiveUserJwtConverter implements Converter<Jwt, AbstractAuthenticationToken> {
+public class ActiveUserJwtConverter implements Converter <Jwt, AbstractAuthenticationToken> {
 
     private final UserAccountRepository userAccountPort;
 
