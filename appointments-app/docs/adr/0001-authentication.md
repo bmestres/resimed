@@ -1,6 +1,6 @@
 # ADR 0001: Authentication and session mechanism for people
 
-- **Status:** Accepted
+- **Status:** Accepted. Points 1–2 superseded by [ADR 0002](0002-authorization-server.md).
 - **Date:** 2026-11-18 (accepted 2026-12-03, point 3 amended 2026-12-10)
 - **Scope:** Staff, Referents and administrators. Origins (client systems) are out of scope: they use opaque API keys, see "Origins" below.
 
