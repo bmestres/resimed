@@ -12,6 +12,7 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordH
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
+import cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security.JwtProperties;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,8 +23,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Map;
 import java.util.UUID;
@@ -47,7 +50,12 @@ public class IdentityConfig {
     }
 
     @Bean
-    AccessTokenIssuerPort accessTokenIssuerPort(JwtEncoder jwtEncoder, Clock clock, IdGeneratorPort idGeneratorPort) {
+    AccessTokenIssuerPort accessTokenIssuerPort(JwtProperties jwtProperties, Clock clock, IdGeneratorPort idGeneratorPort) {
+
+        var jwtEncoder = NimbusJwtEncoder.withSecretKey(
+                new SecretKeySpec(jwtProperties.secret().getBytes(StandardCharsets.UTF_8), "HmacSHA256"))
+                .build();
+
         return new JwtAccessTokenIssuer(jwtEncoder, clock, idGeneratorPort);
     }
 

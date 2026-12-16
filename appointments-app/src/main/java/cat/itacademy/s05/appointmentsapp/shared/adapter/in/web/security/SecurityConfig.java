@@ -59,13 +59,6 @@ public class SecurityConfig {
                 .build();
     }
 
-    @Bean
-    JwtEncoder jwtEncoder(JwtProperties properties) {
-        return NimbusJwtEncoder
-                .withSecretKey(createKey(properties))
-                .build();
-    }
-
     private static SecretKeySpec createKey(JwtProperties properties) {
         return new SecretKeySpec(
                 properties.secret().getBytes(StandardCharsets.UTF_8), "HmacSHA256"
