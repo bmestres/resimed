@@ -1,5 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security;
 
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
+import cat.itacademy.s05.appointmentsapp.carehome.application.service.RegisterCareHomeService;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import org.junit.jupiter.api.Test;
@@ -33,6 +35,9 @@ class SecurityConfigTest {
 
     @MockitoBean
     private LoginUseCase loginUseCase;
+
+    @MockitoBean
+    private RegisterCareHomeUseCase registerCareHomeUseCase;
 
     @MockitoBean
     Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter;
