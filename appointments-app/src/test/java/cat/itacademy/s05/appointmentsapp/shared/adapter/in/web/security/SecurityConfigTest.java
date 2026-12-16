@@ -1,6 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security;
 
-import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
+import cat.itacademy.s05.appointmentsapp.carehome.adapter.in.web.CareHomeController;
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
-@WebMvcTest
+@WebMvcTest(CareHomeController.class)
 @Import(SecurityConfig.class)
 @ActiveProfiles("test")
 class SecurityConfigTest {
@@ -32,7 +33,7 @@ class SecurityConfigTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private LoginUseCase loginUseCase;
+    private RegisterCareHomeUseCase registerCareHomeUseCase;
 
     @MockitoBean
     Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter;
