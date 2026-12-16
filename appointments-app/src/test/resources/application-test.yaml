@@ -1,3 +1,13 @@
+
+spring:
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          resimed-spa:
+            registration:
+              redirect-uris:
+                - http://127.0.0.1:5173/callback
 resimed:
   security:
     jwt:

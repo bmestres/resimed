@@ -27,6 +27,7 @@ The work still pending from ADR 0001 (refresh-token rotation, reuse detection, r
 3. **Tokens are signed with RS256.**
    - The RSA private key is loaded from the environment secrets store, never generated at startup (a generated key would invalidate all tokens on every deploy and differ between containers).
    - The resource server verifies tokens with the public key only. While the authorization server runs in this application, the decoder is built from the same key source (`OAuth2AuthorizationServerConfiguration.jwtDecoder(jwkSource)`). If it moves out, the decoder switches to `issuer-uri`, which also validates `iss`.
+   - The decoder validates `iss` (this authorization server) and `aud` (the SPA's client ID) in addition to the signature and `exp`/`nbf`.
    - This replaces HS256 and `JWT_SECRET`.
 4. **Users are loaded through the existing port.**
    - A `UserDetailsService` adapter reads users through `UserAccountRepository`; passwords are checked with the existing `PasswordEncoder` (BCrypt 12, `{bcrypt}` prefix, ADR 0001 point 4).
@@ -51,6 +52,7 @@ The work still pending from ADR 0001 (refresh-token rotation, reuse detection, r
 - The planned `refresh_token` table from ADR 0001 is not built.
 - The SPA uses an OAuth/OIDC client library for the authorization code + PKCE flow, keeps the access token in memory, and calls the API with `Authorization: Bearer ...`.
 - CORS must allow the SPA origin on the token endpoint and the API.
+- CSRF stays enabled on the API chain once the custom login endpoint is gone: the resource server already exempts requests that carry a Bearer token.
 - End-to-end security tests sign tokens with the RSA key instead of the shared secret.
 - New dependency: `spring-boot-starter-security-oauth2-authorization-server`.
 - New secret: the RSA private key, per environment.
