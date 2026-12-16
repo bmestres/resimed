@@ -6,6 +6,7 @@ import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAc
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.PasswordHasherAdapter;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.RoleClaimTokenCustomizer;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
@@ -24,6 +25,8 @@ import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
 
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
@@ -77,6 +80,11 @@ public class IdentityConfig {
     @Bean
     UserDetailsService userDetailsService(UserAccountRepository userAccountRepository) {
         return new UserAccountDetailsService(userAccountRepository);
+    }
+
+    @Bean
+    OAuth2TokenCustomizer<JwtEncodingContext> roleClaimTokenCustomizer() {
+        return new RoleClaimTokenCustomizer();
     }
 }
 
