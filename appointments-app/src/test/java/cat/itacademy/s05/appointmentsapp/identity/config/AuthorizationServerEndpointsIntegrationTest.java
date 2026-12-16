@@ -34,7 +34,8 @@ public class AuthorizationServerEndpointsIntegrationTest {
     void jwkEndpointShouldBeAvailable() throws Exception {
 
         mockMvc.perform(get("/oauth2/jwks"))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.keys[0].kid").value("resimed-2026-12"));
     }
 
     @Test

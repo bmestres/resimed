@@ -17,7 +17,12 @@ class JwtDecoderTest {
     private static final String FIRST_SECRET = "test-only-not-a-real-secret-9876543210";
     private static final String SECOND_SECRET = "another-test-not-a-real-secret-123456789";
 
-    private final JwtDecoder decoder = new SecurityConfig().jwtDecoder(new JwtProperties(FIRST_SECRET));
+    private final JwtDecoder decoder = new SecurityConfig().jwtDecoder(
+            new JwtProperties(
+            FIRST_SECRET,
+            "unused",
+            "unused",
+            "unused"));
 
     @Test
     void validTokenShouldBeDecoded() {

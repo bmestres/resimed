@@ -34,4 +34,7 @@ resimed:
   security:
     jwt:
       secret: ${JWT_SECRET}
+      private-key: ${JWT_PRIVATE_KEY}
+      public-key: ${JWT_PUBLIC_KEY}
+      key-id: resimed-2026-12
 
