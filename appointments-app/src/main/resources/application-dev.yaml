@@ -27,3 +27,45 @@ resimed:
   security:
     jwt:
       secret: dev-only-not-a-real-secret-0123456789
+      private-key: |
+        -----BEGIN PRIVATE KEY-----
+        MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCliyQg76KrOBRp
+        TCxoZTUp3oJNb7yjl3rWR/+DQY22adxiU/hF0/GZYk6tZocltEf7flPKAf0wSZKA
+        xVKhgjZlA57xIhHpD/s4byAKBz8D9gyGNTCVpfZHZR/JydMrYZMSYCMFjVJdGvrw
+        w6ukAbLonIVlSwRxKc7Plc2KZmWhuGazAl3ssWqpGWQWubSLChbbd9g1lquQ5QDm
+        V5rQROCdL3E/2ejXPtFIFzgVsk9YhuKeWfiBq15GxjfGWPxAggTJwUOWaIJTMDUc
+        9AlyQxLFDFW38QG5TPZ3FeR0t4o7UrbGXDBZR3NkBSAz/b6bvyit2c4/ar7YVfGG
+        ZqQMRNq9AgMBAAECggEAAhpshrpQHiBYfOZHf5YMczk62Lkoxgi9J9yCveeG88Br
+        2QX3FubiO7S4rr+7px7ovu29TzbLZesoO7PhhTvuWthWbo0kVUE0gq2KwgXb+VBE
+        UgoxGnkO0gnSOe1zJyq6+x9JIp9sPfdMbiyD9fZCIpKUOm9Mxjgl1SZXKEEPyxFl
+        0JgOsiiHYxzZF9i4QPLCSyGumE6SyNr+iZ78KERDdVVXVUpKpL9T09/LmC+cBrut
+        xib0xrW+NIUU3MkU99E2cE3lZt9j05B0GFgbN26bdqYsFmTINqoktylsDaOaDzWC
+        N9SoJEUFKkPrFkQ9qnexmBxhq+8jMa9kW2UjGzxnAQKBgQDbI6o9GxV3g1tnNDBF
+        XuXpqliCtD+Y3uWs1Bq9k9wZOjYsI+KQGFxRkbAe4nND9vcqxviC9+YVF/2cWUR4
+        IbuWxWvtQd4rueT4Ua7klSoQhuwx5fmFHoQuQ1YxBiygNx2DDwwIiXfDohIvMqw9
+        FVhJItp981BQN4RH4s0zPvs1PQKBgQDBY5fbnnsJxIk9bzujrG8Txc5nXOu+QUX8
+        8DDxDillXdpA8K/AhYgKSmeGe/DGoCGaa+udveDZ5CNBL2L+KrXWG2vZjYFnofhl
+        Mt1FggkTP+J3Z9jcrbybyngbjWTnhvFooC7C4SH5BQ7r2nTRcW2j5BQtetRFZV2s
+        Yj69tGGTgQKBgBTQmW3+cZaNipQN9/vO3MXKIWgg2N2bZnN5HiUds01OIzEkI3QO
+        bE5vKSx10/8DqUyN47ME+vzL75H3RLKoeZoDnJHHrOO4X5BaqeMabAlv12WR85Z6
+        ZJHEYZ58eKarNYlqV3lEHXUeot2K0aNnsKAZyGkoQFuuOklduKICfHf9AoGAO7dS
+        NCna2mhK7KKFawQbBKMHGlnSHdywDOvqYPU7iSaS94ya6LsTCAJzt05cSik2VyXO
+        CtaQMRhGXqGQUuXDYorzIamVdPfJ6Q3sz8LYpI4Mk0yI5ZPscrrxnahqqSe9Mc6M
+        wfac8/VA50l82xPIhFwwct7D323uoAVyVEf3/YECgYBK6Vbl6OuXWppYlCbb0MQp
+        kBS9Fiz4PSN+Rn9Sjcz0vvziJFuZJC3/reyyNz6+keZ4rrzwch6ttSfWC0kA3kcP
+        cHZDZ7FsJFjB46LrS5cifng+r41AoUMhYg4zUJCbsSULDzJnCbH3SmL4FetI+vdw
+        ciD/+vLCHHAx8Ilre98CEA==
+        -----END PRIVATE KEY-----
+      public-key: |
+        -----BEGIN PUBLIC KEY-----
+        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYskIO+iqzgUaUwsaGU1
+        Kd6CTW+8o5d61kf/g0GNtmncYlP4RdPxmWJOrWaHJbRH+35TygH9MEmSgMVSoYI2
+        ZQOe8SIR6Q/7OG8gCgc/A/YMhjUwlaX2R2UfycnTK2GTEmAjBY1SXRr68MOrpAGy
+        6JyFZUsEcSnOz5XNimZlobhmswJd7LFqqRlkFrm0iwoW23fYNZarkOUA5lea0ETg
+        nS9xP9no1z7RSBc4FbJPWIbinln4gateRsY3xlj8QIIEycFDlmiCUzA1HPQJckMS
+        xQxVt/EBuUz2dxXkdLeKO1K2xlwwWUdzZAUgM/2+m78ordnOP2q+2FXxhmakDETa
+        vQIDAQAB
+        -----END PUBLIC KEY-----
+
+
+

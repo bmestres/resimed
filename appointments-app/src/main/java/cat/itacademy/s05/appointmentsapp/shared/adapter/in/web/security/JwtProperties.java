@@ -11,5 +11,8 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties("resimed.security.jwt")
 public record JwtProperties(
-        @NotBlank @Size(min = 32) String secret
+        @NotBlank @Size(min = 32) String secret,
+        @NotBlank String privateKey,
+        @NotBlank String publicKey,
+        @NotBlank String keyId
 ) { }
