@@ -6,7 +6,7 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginResul
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IssuedAccessToken;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
@@ -28,6 +28,7 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class LoginServiceTest {
+
     private static final String RAW_PASSWORD = "123456789";
     private static final String PASSWORD_HASH = "PasswordHash";
     private LoginService loginService;
@@ -35,15 +36,17 @@ class LoginServiceTest {
     private LoginCommand loginCommand;
 
     @Mock
-    private UserAccountPort userAccountPortMock;
+    private UserAccountRepository userAccountPortMock;
     @Mock
     private PasswordHasherPort passwordHasherMock;
     @Mock
     private AccessTokenIssuerPort accessTokenIssuerMock;
 
+    private static final PasswordHash DUMMY_PASSWORD_HASH = new PasswordHash("{bcrypt}dummy");
+
     @BeforeEach
     void setup() {
-        this.loginService = new LoginService(userAccountPortMock, passwordHasherMock, accessTokenIssuerMock);
+        this.loginService = new LoginService(userAccountPortMock, passwordHasherMock, accessTokenIssuerMock, DUMMY_PASSWORD_HASH);
         this.email = new Email("email@test.org");
         this.loginCommand = new LoginCommand(this.email, RAW_PASSWORD);
     }
@@ -60,34 +63,36 @@ class LoginServiceTest {
     }
 
     @Test
-    void loginWithUnknownEmailShouldThrowExceptionAndNeverCallIssue() {
+    void loginWithUnknownEmailShouldThrowExceptionAndCheckDummyHash() {
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.empty());
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
         verify(this.accessTokenIssuerMock, never()).issue(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
     @Test
-    void loginWithInactiveAccountShouldThrowExceptionAndNeverCallMatches() {
+    void loginWithInactiveAccountShouldThrowExceptionAndCheckDummyHash() {
 
         UserAccount inactiveAccount = makeUserAccount(false, new PasswordHash(PASSWORD_HASH));
 
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(inactiveAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
-        verify(this.passwordHasherMock, never()).matches(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
+
     @Test
-    void loginWithNullPasswordHashShouldThrowExceptionAndNeverCallMatches() {
+    void loginWithNullPasswordHashShouldThrowExceptionAndCheckDummyHash() {
 
         UserAccount activeAccount = makeUserAccount(true, null);
 
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(activeAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
-        verify(this.passwordHasherMock, never()).matches(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, DUMMY_PASSWORD_HASH);
     }
 
     @Test
-    void loginWithWrongPasswordShouldThrowExceptionAndNeverCallIssue() {
+    void loginWithWrongPasswordShouldThrowExceptionAndCheckRealHash() {
 
         PasswordHash passwordHash = new PasswordHash(PASSWORD_HASH);
         UserAccount activeAccount = makeUserAccount(true, passwordHash);
@@ -95,6 +100,7 @@ class LoginServiceTest {
         when(this.userAccountPortMock.findByEmail(any())).thenReturn(Optional.of(activeAccount));
         assertThrows(InvalidCredentialsException.class, () -> this.loginService.login(this.loginCommand));
         verify(this.accessTokenIssuerMock, never()).issue(any(), any());
+        verify(this.passwordHasherMock).matches(RAW_PASSWORD, passwordHash);
     }
 
     @Test

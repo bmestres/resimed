@@ -2,7 +2,7 @@ package cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security;
 
 import cat.itacademy.s05.appointmentsapp.TestcontainersConfig;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaEntity;
-import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountDao;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
@@ -13,7 +13,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -35,7 +34,7 @@ public class ActiveUserAuthenticationIntegrationTest {
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    UserAccountJpaRepository repository;
+    UserAccountDao repository;
     @Autowired
     AccessTokenIssuerPort accessTokenIssuer;
 

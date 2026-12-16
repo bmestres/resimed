@@ -2,7 +2,7 @@ package cat.itacademy.s05.appointmentsapp.identity.adapter.in.web;
 
 import cat.itacademy.s05.appointmentsapp.TestcontainersConfig;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaEntity;
-import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountDao;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import com.jayway.jsonpath.JsonPath;
 import jakarta.transaction.Transactional;
@@ -39,7 +39,7 @@ public class LoginIntegrationTest {
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    UserAccountJpaRepository repository;
+    UserAccountDao repository;
     @Autowired
     PasswordEncoder passwordEncoder;
     @Autowired

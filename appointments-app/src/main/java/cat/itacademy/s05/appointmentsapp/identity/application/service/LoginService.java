@@ -7,56 +7,57 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCa
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IssuedAccessToken;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
-import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
-
-import java.util.Optional;
 
 public class LoginService implements LoginUseCase {
 
-    private final UserAccountPort userAccount;
+    private final UserAccountRepository userAccountRepository;
     private final PasswordHasherPort passwordHasher;
     private final AccessTokenIssuerPort accessTokenIssuer;
+    private final PasswordHash dummyPasswordHash;
 
-    public LoginService(UserAccountPort userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    public LoginService(UserAccountRepository userAccount,
+                        PasswordHasherPort passwordHasher,
+                        AccessTokenIssuerPort accessTokenIssuer,
+                        PasswordHash dummyPasswordHash) {
 
-        checkInputData(userAccount, passwordHasher, accessTokenIssuer);
+        checkInputData(userAccount, passwordHasher, accessTokenIssuer, dummyPasswordHash);
 
-        this.userAccount = userAccount;
+        this.userAccountRepository = userAccount;
         this.passwordHasher = passwordHasher;
         this.accessTokenIssuer = accessTokenIssuer;
+        this.dummyPasswordHash = dummyPasswordHash;
     }
 
     @Override
     public LoginResult login(LoginCommand loginCommand) {
 
-        Optional<UserAccount> allegedUserAccount = this.userAccount.findByEmail(loginCommand.email());
+        var allegedUserAccount = this.userAccountRepository.findByEmail(loginCommand.email());
 
-        if(allegedUserAccount.isEmpty()) {
+        var loginCandidate = allegedUserAccount
+                .filter(userAccount->userAccount.canLogIn())
+                .filter(userAccount -> userAccount.getPasswordHash().isPresent());
+
+        var hashToCheck = loginCandidate.flatMap(userAccount-> userAccount.getPasswordHash()).orElse(dummyPasswordHash);
+
+        var passwordHashMatches = passwordHasher.matches(loginCommand.rawPassword(), hashToCheck);
+
+        if(loginCandidate.isEmpty() || !passwordHashMatches) {
             throw new InvalidCredentialsException();
         }
 
-        UserAccount userAccount = allegedUserAccount.get();
+        var userAccount = loginCandidate.get();
 
-        if(!allegedUserAccount.get().canLogIn()) {
-            throw new InvalidCredentialsException();
-        }
-        Optional <PasswordHash> allegedPasswordHash = userAccount.getPasswordHash();
-        if(allegedPasswordHash.isEmpty()) {
-            throw new InvalidCredentialsException();
-        }
-        PasswordHash passwordHash = allegedPasswordHash.get();
-
-        if(!passwordHasher.matches(loginCommand.rawPassword(), passwordHash)) {
-            throw new InvalidCredentialsException();
-        }
         IssuedAccessToken issuedAccessToken = accessTokenIssuer.issue(userAccount.getId(), userAccount.getRole());
 
         return new LoginResult(issuedAccessToken.value(), issuedAccessToken.expiresAt());
     }
 
-    private static void checkInputData(UserAccountPort userAccount, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
+    private static void checkInputData(UserAccountRepository userAccount,
+                                       PasswordHasherPort passwordHasher,
+                                       AccessTokenIssuerPort accessTokenIssuer,
+                                       PasswordHash dummyPasswordHash) {
         if(userAccount == null) {
             throw new IllegalArgumentException("User Account must not be NULL");
         }
@@ -65,6 +66,9 @@ public class LoginService implements LoginUseCase {
         }
         if(accessTokenIssuer == null) {
             throw new IllegalArgumentException("Access Token Issuer must not be NULL");
+        }
+        if(dummyPasswordHash == null) {
+            throw new IllegalArgumentException("Password Hash must not be NULL");
         }
     }
 }

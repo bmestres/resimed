@@ -1,6 +1,6 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security;
 
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
@@ -26,7 +26,7 @@ import static org.mockito.Mockito.when;
 class ActiveUserJwtConverterTest {
 
     @Mock
-    private UserAccountPort userAccountPortMock;
+    private UserAccountRepository userAccountPortMock;
 
     private ActiveUserJwtConverter converter;
     private final UserAccountId id = new UserAccountId(UUID.randomUUID());

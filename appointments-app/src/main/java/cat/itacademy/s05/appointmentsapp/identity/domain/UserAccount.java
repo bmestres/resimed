@@ -56,8 +56,7 @@ public class UserAccount {
         return new UserAccount(id, email, null, role, false, createdAt);
     }
 
-    public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash,
-                                Role role, boolean active, Instant createdAt) {
+    public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash, Role role, boolean active, Instant createdAt) {
         return new UserAccount(id, email, passwordHash, role, active, createdAt);
     }
 

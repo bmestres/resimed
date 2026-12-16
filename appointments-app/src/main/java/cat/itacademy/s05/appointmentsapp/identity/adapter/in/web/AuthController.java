@@ -20,9 +20,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    LoginResponse login(@Valid @RequestBody LoginRequest request) {
+    LoginResponseDto login(@Valid @RequestBody LoginRequestDto request) {
         LoginCommand loginCommand = new LoginCommand(new Email(request.email()), request.password());
         var loginResult = loginUseCase.login(loginCommand);
-        return new LoginResponse(loginResult.accessToken(), loginResult.expiresAt());
+        return new LoginResponseDto(loginResult.accessToken(), loginResult.expiresAt());
     }
 }

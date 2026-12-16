@@ -4,6 +4,14 @@ spring:
       enabled: true
   jmx:
     enabled: true
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          resimed-spa:
+            registration:
+              redirect-uris:
+                - http://127.0.0.1:5173/callback
 management:
   endpoints:
     jmx:
@@ -13,6 +21,7 @@ logging:
   level:
     cat.itacademy.s05.appointmentsapp: debug
     org.hibernate.SQL: debug
+    org.springframework.security: TRACE
 
 resimed:
   security:

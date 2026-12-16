@@ -6,7 +6,7 @@ import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 
 import java.util.Optional;
 
-public interface UserAccountPort {
+public interface UserAccountRepository {
     Optional<UserAccount> findByEmail(Email email);
     Optional<UserAccount> findById(UserAccountId id);
 }

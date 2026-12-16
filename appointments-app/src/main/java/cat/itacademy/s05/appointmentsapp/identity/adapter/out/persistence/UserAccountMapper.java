@@ -10,9 +10,6 @@ public class UserAccountMapper {
     private UserAccountMapper() {}
 
     static UserAccount toDomain(UserAccountJpaEntity entity) {
-        if(entity == null) {
-            throw new IllegalArgumentException("Entity must not be NULL");
-        }
 
         PasswordHash passwordHash = null;
 
@@ -31,9 +28,6 @@ public class UserAccountMapper {
     }
 
     static UserAccountJpaEntity toEntity(UserAccount userAccount) {
-        if(userAccount == null) {
-            throw new IllegalArgumentException("User must not be NULL");
-        }
 
         return new UserAccountJpaEntity(
                 userAccount.getId().value(),

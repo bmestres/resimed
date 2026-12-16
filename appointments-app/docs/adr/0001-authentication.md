@@ -1,6 +1,6 @@
 # ADR 0001: Authentication and session mechanism for people
 
-- **Status:** Accepted
+- **Status:** Accepted. Points 1–2 superseded by [ADR 0002](0002-authorization-server.md).
 - **Date:** 2026-11-18 (accepted 2026-12-03, point 3 amended 2026-12-10)
 - **Scope:** Staff, Referents and administrators. Origins (client systems) are out of scope: they use opaque API keys, see "Origins" below.
 
@@ -43,7 +43,7 @@ Origins authenticate with an opaque API key (`Authorization: Bearer ...`). The o
 - **Argon2id:** stronger against GPU attacks; needs Bouncy Castle. Deferred, not rejected: the delegating encoder keeps the door open.
 - **Separate Authorization Server** (Spring Authorization Server, Keycloak): the standard choice when several services or third-party clients consume tokens. With one backend and one first-party SPA it adds a service to run and secure for no gain. Revisit together with HS256 if a second service ever validates tokens.
 - **OAuth 2 `password` grant:** deprecated, and removed in OAuth 2.1. A dedicated `POST /auth/login` endpoint does the same job without implementing OAuth 2 flows we do not need. (`authorization_code` would require the separate Authorization Server above.)
-- **`UserDetailsService` / `AuthenticationManager` for login:** the usual Spring Security approach, but it would put framework types at the centre of the login flow and bypass the application layer. Login is a use case behind ports instead (`UserAccountPort`, `PasswordHasherPort`, `AccessTokenIssuerPort`); the adapters wrap Spring's `PasswordEncoder` and `JwtEncoder`. Spring Security is used for what it does best here: validating the Bearer token on each request.
+- **`UserDetailsService` / `AuthenticationManager` for login:** the usual Spring Security approach, but it would put framework types at the centre of the login flow and bypass the application layer. Login is a use case behind ports instead (`UserAccountRepository`, `PasswordHasherPort`, `AccessTokenIssuerPort`); the adapters wrap Spring's `PasswordEncoder` and `JwtEncoder`. Spring Security is used for what it does best here: validating the Bearer token on each request.
 - **Legacy `spring-security-oauth2` project** (`JwtTokenStore`, `JwtAccessTokenConverter`, `TokenEnhancer`): end of life since 2022 and absent from Spring Security 6+. Its modern equivalents are `NimbusJwtDecoder`, `JwtAuthenticationConverter` and `JwtEncoder`.
 
 ## Consequences

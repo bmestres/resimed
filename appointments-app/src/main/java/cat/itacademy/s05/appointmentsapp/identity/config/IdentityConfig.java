@@ -1,15 +1,16 @@
 package cat.itacademy.s05.appointmentsapp.identity.config;
 
 import cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security.ActiveUserJwtConverter;
-import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountJpaRepository;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountDao;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.PasswordHasherAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.in.LoginUseCase;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.AccessTokenIssuerPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.PasswordHasherPort;
-import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountPort;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.application.service.LoginService;
+import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,13 +24,14 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 
 import java.time.Clock;
 import java.util.Map;
+import java.util.UUID;
 
 @Configuration
 public class IdentityConfig {
 
     @Bean
-    UserAccountPort userAccountPort(UserAccountJpaRepository userAccountJpaRepository) {
-        return new UserAccountPersistenceAdapter(userAccountJpaRepository);
+    UserAccountRepository userAccountPort(UserAccountDao userAccountDao) {
+        return new UserAccountPersistenceAdapter(userAccountDao);
     }
 
     @Bean
@@ -48,12 +50,17 @@ public class IdentityConfig {
     }
 
     @Bean
-    LoginUseCase loginUseCase(UserAccountPort userAccountPort, PasswordHasherPort passwordHasher, AccessTokenIssuerPort accessTokenIssuer) {
-        return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer);
+    LoginUseCase loginUseCase(UserAccountRepository userAccountPort,
+                              PasswordHasherPort passwordHasher,
+                              AccessTokenIssuerPort accessTokenIssuer,
+                              PasswordEncoder passwordEncoder) {
+        return new LoginService(userAccountPort, passwordHasher, accessTokenIssuer, new PasswordHash(
+                passwordEncoder.encode(UUID.randomUUID().toString())
+        ));
     }
 
     @Bean
-    Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountPort userAccountPort) {
+    Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountRepository userAccountPort) {
         return new ActiveUserJwtConverter(userAccountPort);
     }
 }
