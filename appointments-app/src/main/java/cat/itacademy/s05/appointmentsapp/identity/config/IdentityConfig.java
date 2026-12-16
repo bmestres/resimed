@@ -1,6 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.config;
 
 import cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security.ActiveUserJwtConverter;
+import cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security.UserAccountDetailsService;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountDao;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence.UserAccountPersistenceAdapter;
 import cat.itacademy.s05.appointmentsapp.identity.adapter.out.security.JwtAccessTokenIssuer;
@@ -16,6 +17,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -62,6 +64,11 @@ public class IdentityConfig {
     @Bean
     Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountRepository userAccountPort) {
         return new ActiveUserJwtConverter(userAccountPort);
+    }
+
+    @Bean
+    UserDetailsService userDetailsService(UserAccountRepository userAccountRepository) {
+        return new UserAccountDetailsService(userAccountRepository);
     }
 }
 
