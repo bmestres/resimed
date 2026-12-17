@@ -12,10 +12,21 @@ services:
     networks:
       - appointments-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h localhost -U appointments -d appointments"]
+      test: [ "CMD-SHELL", "pg_isready -h localhost -U appointments -d appointments" ]
       interval: 5s
       timeout: 5s
       retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
 
 volumes:
   postgres-data:
