@@ -1,0 +1,3 @@
+### Any API call with the new token
+GET http://localhost:8080/care-homes
+Authorization: Bearer {{$auth.token("resimed")}}
