@@ -1,6 +1,6 @@
 # ADR 0002: Spring Authorization Server with authorization code + PKCE
 
-- **Status:** Proposed
+- **Status:** Superseded by [ADR 0003](0003-keycloak-identity-provider.md) (2026-12-17). Never fully implemented: steps up to the token customizer were built and then replaced.
 - **Date:** 2026-12-15
 - **Supersedes:** ADR 0001, points 1 (access token) and 2 (refresh token), and the rejected alternatives "Separate Authorization Server" and "OAuth 2 `password` grant" as they relate to login.
 - **Keeps:** ADR 0001, points 3 (per-request user check), 4 (password hashing) and 5 (single-use links), and the API keys for origins.

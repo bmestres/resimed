@@ -1,6 +1,6 @@
 # ADR 0001: Authentication and session mechanism for people
 
-- **Status:** Accepted. Points 1–2 superseded by [ADR 0002](0002-authorization-server.md).
+- **Status:** Accepted. Points 1–2 superseded by [ADR 0002](0002-authorization-server.md), itself superseded by [ADR 0003](0003-keycloak-identity-provider.md); point 4 and the account links of point 5 superseded by ADR 0003.
 - **Date:** 2026-11-18 (accepted 2026-12-03, point 3 amended 2026-12-10)
 - **Scope:** Staff, Referents and administrators. Origins (client systems) are out of scope: they use opaque API keys, see "Origins" below.
 
