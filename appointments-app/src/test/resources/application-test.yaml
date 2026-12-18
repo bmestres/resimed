@@ -8,6 +8,9 @@ spring:
             registration:
               redirect-uris:
                 - http://127.0.0.1:5173/callback
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/resimed
 resimed:
   security:
     jwt:

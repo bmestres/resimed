@@ -14,6 +14,9 @@ spring:
               redirect-uris:
                 - ${SPA_REDIRECT_URI}
             require-proof-key: true
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI}
   application:
     name: appointments-app
   docker:
