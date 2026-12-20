@@ -69,8 +69,8 @@ public class ActiveUserAuthenticationIntegrationTest {
                 "ValidPasswordHash",
                 Role.STAFF,
                 active,
-                createdAt
-        );
+                createdAt,
+                null);
 
         this.repository.saveAndFlush(userAccountJpaEntity);
     }

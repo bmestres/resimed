@@ -60,8 +60,8 @@ public class LoginIntegrationTest {
                 passwordHashValue,
                 role,
                 isActive,
-                createdAt
-        );
+                createdAt,
+                null);
 
         repository.saveAndFlush(userAccountJpaEntity);
     }

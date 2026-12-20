@@ -1,9 +1,6 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence;
 
-import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
-import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
-import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
-import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
+import cat.itacademy.s05.appointmentsapp.identity.domain.*;
 
 public class UserAccountMapper {
 
@@ -12,9 +9,14 @@ public class UserAccountMapper {
     static UserAccount toDomain(UserAccountJpaEntity entity) {
 
         PasswordHash passwordHash = null;
+        KeycloakUserId keycloakUserId = null;
 
         if(entity.getPasswordHash() != null) {
             passwordHash = new PasswordHash(entity.getPasswordHash());
+        }
+
+        if(entity.getKeycloakUserId() != null) {
+            keycloakUserId = new KeycloakUserId(entity.getKeycloakUserId());
         }
 
         return UserAccount.recreate(
@@ -23,11 +25,12 @@ public class UserAccountMapper {
                 passwordHash,
                 entity.getRole(),
                 entity.isActive(),
-                entity.getCreatedAt()
-        );
+                entity.getCreatedAt(),
+                keycloakUserId);
     }
 
     static UserAccountJpaEntity toEntity(UserAccount userAccount) {
+
 
         return new UserAccountJpaEntity(
                 userAccount.getId().value(),
@@ -36,7 +39,9 @@ public class UserAccountMapper {
                         .map(passwordHash -> passwordHash.value()).orElse(null),
                 userAccount.getRole(),
                 userAccount.isActive(),
-                userAccount.getCreatedAt()
-        );
+                userAccount.getCreatedAt(),
+                userAccount.getKeycloakUserId()
+                        .map(userId-> userId.value()).orElse(null)
+                );
     }
 }

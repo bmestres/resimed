@@ -1,9 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.in.web.security;
 
-
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
-import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
-import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
+import cat.itacademy.s05.appointmentsapp.identity.domain.KeycloakUserId;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -12,38 +10,45 @@ import org.springframework.security.oauth2.server.resource.InvalidBearerTokenExc
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
 import java.util.List;
-import java.util.UUID;
-
 
 public class ActiveUserJwtConverter implements Converter <Jwt, AbstractAuthenticationToken> {
 
-    private final UserAccountRepository userAccountPort;
+    private final UserAccountRepository userAccountRepository;
+    private static final String INVALID_TOKEN_MESSAGE = "Invalid token";
 
     public ActiveUserJwtConverter(UserAccountRepository userAccountPort) {
-        this.userAccountPort = userAccountPort;
+        this.userAccountRepository = userAccountPort;
     }
 
     @Override
     public AbstractAuthenticationToken convert(Jwt token) {
 
-        var userAccountId = new UserAccountId(UUID.fromString(token.getSubject()));
+        KeycloakUserId keycloakUserId;
 
-        var claimedRole = Role.valueOf(token.getClaimAsString("role"));
-
-        var userAccount = userAccountPort.findById(userAccountId);
-
-        if(userAccount.isEmpty()) {
-            throw new InvalidBearerTokenException("Invalid token");
+        try {
+            keycloakUserId = new KeycloakUserId(token.getSubject());
+        } catch(IllegalArgumentException e) {
+            throw new InvalidBearerTokenException(INVALID_TOKEN_MESSAGE);
         }
 
-        if(!userAccount.get().canAuthenticateAs(claimedRole)) {
-            throw new InvalidBearerTokenException("Invalid token");
+        var allegedAccount = userAccountRepository
+                .findByKeycloakUserId(keycloakUserId)
+                .filter(userAccount -> userAccount.isActive());
+
+        if(allegedAccount.isEmpty()) {
+            throw new InvalidBearerTokenException(INVALID_TOKEN_MESSAGE);
         }
 
-        var authorities = List.of(
-                new SimpleGrantedAuthority(String.format("ROLE_%s",userAccount.get().getRole().name()))
+        var userAccount = allegedAccount.get();
+
+        var authoritiesList = List.of(
+                new SimpleGrantedAuthority(String.format("ROLE_%s", userAccount.getRole().name()))
         );
 
-        return new JwtAuthenticationToken(token, authorities, token.getSubject());
+        return new JwtAuthenticationToken(
+                token,
+                authoritiesList,
+                userAccount.getId().value().toString()
+        );
     }
 }
