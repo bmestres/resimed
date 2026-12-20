@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UserAccountTest {
@@ -42,40 +41,5 @@ class UserAccountTest {
         assertThat(testUserAccount.getRole()).isEqualTo(testRole);
         assertTrue(testUserAccount.isActive());
         assertThat(testUserAccount.getCreatedAt()).isEqualTo(testCreatedAt);
-    }
-
-    @Test
-    void canLogInReturnsFalseIfInactiveAndNullPasswordHash() {
-
-        UserAccount inactiveAndNoPasswordAccount = UserAccount.create(testUserAccountId, keycloakUserId, testEmail, testRole, testCreatedAt);
-
-        assertFalse(inactiveAndNoPasswordAccount.canLogIn());
-    }
-
-    @Test
-    void canLogInReturnsFalseIfInactive() {
-
-        UserAccount inactiveAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
-                testRole, false, testCreatedAt, null);
-
-        assertFalse(inactiveAccount.canLogIn());
-    }
-
-    @Test
-    void canLogInReturnsFalseIfNoPassword() {
-
-        UserAccount noPasswordAccount = UserAccount.recreate(testUserAccountId, testEmail, null,
-                testRole, true, testCreatedAt, null);
-
-        assertFalse(noPasswordAccount.canLogIn());
-    }
-
-    @Test
-    void canLogInReturnsTrueIfActiveAndPasswordHash() {
-
-        UserAccount allowedToLogInAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
-                testRole, true, testCreatedAt, null);
-
-        assertTrue(allowedToLogInAccount.canLogIn());
     }
 }

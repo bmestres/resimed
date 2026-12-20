@@ -70,10 +70,6 @@ public class UserAccount {
         return new UserAccount(id, keycloakUserId, email, passwordHash, role, active, createdAt);
     }
 
-    public boolean canLogIn() {
-        return this.active && this.passwordHash != null;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
