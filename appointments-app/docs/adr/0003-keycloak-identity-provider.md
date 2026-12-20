@@ -64,7 +64,8 @@ Keycloak is an open-source identity provider (OpenID Connect and OAuth 2.0) that
 - Removed: `AuthorizationServerConfig`, the RSA key properties, `UserAccountDetailsService`, `RoleClaimTokenCustomizer`, `AuthController`, `LoginService`, `JwtAccessTokenIssuer`, `AccessTokenIssuerPort`, `JWT_SECRET` and their tests. The "changed role" check disappears, because the token no longer carries a role.
 - New dependency for tests: a Keycloak Testcontainer. End-to-end security tests use real tokens issued by it (a test-only realm may enable a test client for this).
 - CORS must allow the SPA origin on the API. Keycloak's own CORS for the token endpoint is set on the `resimed-spa` client (web origins).
-- CSRF stays enabled on the API chain: requests carrying a Bearer token are exempt.
+- CSRF protection is disabled on the API chain: it keeps no session and sets no cookies, so there is no automatic       
+  credential for a CSRF attack to use (amended 2026-12-20). 
 
 ## Open points
 
