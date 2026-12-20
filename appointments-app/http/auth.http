@@ -1,3 +1,8 @@
+
+# Keycloak dev login (realm "resimed", defined in keycloak/resimed-realm.json)
+
+# admin A resimed.dev / dev-only-admin-password
+
 ### Any API call with the new token
 GET http://localhost:8080/care-homes
-Authorization: Bearer {{$auth.token("resimed")}}
+Authorization: Bearer {{$auth.token("keycloak")}}

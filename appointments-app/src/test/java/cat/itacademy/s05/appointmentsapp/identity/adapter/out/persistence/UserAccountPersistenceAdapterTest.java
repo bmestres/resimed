@@ -49,7 +49,7 @@ class UserAccountPersistenceAdapterTest {
                 this.rawPasswordHash,
                 this.role,
                 this.isActive,
-                this.createdAt);
+                this.createdAt, null);
 
         this.entityManager.persistAndFlush(userAccountEntity);
         this.entityManager.clear();
@@ -60,8 +60,8 @@ class UserAccountPersistenceAdapterTest {
                 new PasswordHash(this.rawPasswordHash),
                 this.role,
                 this.isActive,
-                this.createdAt
-        );
+                this.createdAt,
+                null);
     }
 
     @Test

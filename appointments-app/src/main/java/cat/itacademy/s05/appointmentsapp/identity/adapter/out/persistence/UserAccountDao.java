@@ -7,4 +7,5 @@ import java.util.UUID;
 
 public interface UserAccountDao extends JpaRepository<UserAccountJpaEntity, UUID> {
     Optional<UserAccountJpaEntity> findByEmail(String email);
+    Optional<UserAccountJpaEntity> findByKeycloakUserId(String keycloakUserId);
 }

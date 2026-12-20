@@ -56,7 +56,7 @@ class FormLoginIntegrationTest {
                 this.passwordEncoder.encode(VALID_RAW_PASSWORD),
                 Role.ADMIN,
                 true,
-                CREATED_AT);
+                CREATED_AT, null);
 
         var inactiveUser = new UserAccountJpaEntity(
                 UUID.randomUUID(),
@@ -64,8 +64,8 @@ class FormLoginIntegrationTest {
                 this.passwordEncoder.encode(VALID_RAW_PASSWORD),
                 Role.STAFF,
                 false,
-                CREATED_AT
-        );
+                CREATED_AT,
+                null);
 
         repository.saveAndFlush(activeUser);
         repository.saveAndFlush(inactiveUser);

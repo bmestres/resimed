@@ -9,18 +9,25 @@ import java.util.Optional;
 public class UserAccount {
 
     private final UserAccountId id;
+    private final KeycloakUserId keycloakUserId;
     private final Email email;
     private final PasswordHash passwordHash;
     private final Role role;
     private final boolean active;
     private final Instant createdAt;
 
-    private UserAccount(UserAccountId id, Email email, PasswordHash passwordHash,
-                        Role role, boolean active, Instant createdAt) {
+    private UserAccount(UserAccountId id,
+                        KeycloakUserId keycloakUserId,
+                        Email email,
+                        PasswordHash passwordHash,
+                        Role role,
+                        boolean active,
+                        Instant createdAt) {
 
         checkInputData(id, email, role, createdAt);
 
         this.id = id;
+        this.keycloakUserId = keycloakUserId;
         this.email = email;
         this.passwordHash = passwordHash;
         this.active = active;
@@ -32,6 +39,9 @@ public class UserAccount {
         return this.id;
     }
 
+    public Optional<KeycloakUserId> getKeycloakUserId() {
+        return Optional.ofNullable(keycloakUserId);
+    }
     public Email getEmail() {
         return this.email;
     }
@@ -52,20 +62,16 @@ public class UserAccount {
         return this.createdAt;
     }
 
-    public static UserAccount create(UserAccountId id, Email email, Role role, Instant createdAt) {
-        return new UserAccount(id, email, null, role, false, createdAt);
+    public static UserAccount create(UserAccountId id, KeycloakUserId keycloakUserId, Email email, Role role, Instant createdAt) {
+        return new UserAccount(id, keycloakUserId, email, null, role, false, createdAt);
     }
 
-    public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash, Role role, boolean active, Instant createdAt) {
-        return new UserAccount(id, email, passwordHash, role, active, createdAt);
+    public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash, Role role, boolean active, Instant createdAt, KeycloakUserId keycloakUserId) {
+        return new UserAccount(id, keycloakUserId, email, passwordHash, role, active, createdAt);
     }
 
     public boolean canLogIn() {
         return this.active && this.passwordHash != null;
-    }
-
-    public boolean canAuthenticateAs(Role claimedRole) {
-        return this.active && this.role == claimedRole;
     }
 
     @Override

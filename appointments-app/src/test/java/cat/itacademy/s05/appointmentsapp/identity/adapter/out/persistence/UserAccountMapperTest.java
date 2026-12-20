@@ -25,7 +25,7 @@ class UserAccountMapperTest {
 
         UserAccountJpaEntity sourceUserEntity = new UserAccountJpaEntity(
                 idValue, emailValue, passwordHashValue,
-                roleValue, true, createdAtValue);
+                roleValue, true, createdAtValue, null);
 
         var expectedUserAccount = UserAccount.recreate(
                 new UserAccountId(idValue),
@@ -33,8 +33,8 @@ class UserAccountMapperTest {
                 new PasswordHash(passwordHashValue),
                 roleValue,
                 true,
-                createdAtValue
-        );
+                createdAtValue,
+                null);
 
         assertThat(UserAccountMapper.toDomain(sourceUserEntity)).usingRecursiveComparison().isEqualTo(expectedUserAccount);
     }
@@ -54,8 +54,8 @@ class UserAccountMapperTest {
                 passwordHashValue,
                 roleValue,
                 true,
-                createdAtValue
-        );
+                createdAtValue,
+                null);
 
         var expectedUserAccount = UserAccount.recreate(
                 new UserAccountId(idValue),
@@ -63,10 +63,10 @@ class UserAccountMapperTest {
                 null,
                 roleValue,
                 true,
-                createdAtValue
+                createdAtValue,
 
 
-        );
+                null);
 
         assertThat(UserAccountMapper.toDomain(sourceEntity)).usingRecursiveComparison().isEqualTo(expectedUserAccount);
     }
@@ -86,8 +86,8 @@ class UserAccountMapperTest {
                 new PasswordHash(passwordHashValue),
                 roleValue,
                 true,
-                createdAtValue
-        );
+                createdAtValue,
+                null);
 
         var expectedEntity = new UserAccountJpaEntity(
                 idValue,
@@ -95,8 +95,8 @@ class UserAccountMapperTest {
                 passwordHashValue,
                 roleValue,
                 true,
-                createdAtValue
-        );
+                createdAtValue,
+                null);
 
         assertThat(UserAccountMapper.toEntity(sourceUserAccount)).usingRecursiveComparison().isEqualTo(expectedEntity);
     }

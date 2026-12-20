@@ -13,6 +13,9 @@ public class UserAccountJpaEntity {
     @Id
     private UUID id;
 
+    @Column(name = "keycloak_user_id")
+    private String keycloakUserId;
+
     @Column(name = "email")
     private String email;
 
@@ -36,8 +39,10 @@ public class UserAccountJpaEntity {
                                 String passwordHash,
                                 Role role,
                                 boolean isActive,
-                                Instant createdAt) {
+                                Instant createdAt,
+                                String keycloakUserId) {
         this.id = id;
+        this.keycloakUserId = keycloakUserId;
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
@@ -47,6 +52,10 @@ public class UserAccountJpaEntity {
 
     public UUID getId() {
         return id;
+    }
+
+    public String getKeycloakUserId() {
+        return keycloakUserId;
     }
 
     public String getEmail() {
