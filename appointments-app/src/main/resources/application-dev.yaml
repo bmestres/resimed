@@ -6,6 +6,16 @@ spring:
     enabled: true
   security:
     oauth2:
+      client:
+        registration:
+          keycloak-admin:
+            provider: keycloak
+            client-id: resimed-backend
+            client-secret: dev-only-backend-secret
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            token-uri: http://localhost:8180/realms/resimed/protocol/openid-connect/token
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8180/realms/resimed
@@ -19,6 +29,9 @@ logging:
     cat.itacademy.s05.appointmentsapp: debug
     org.hibernate.SQL: debug
     org.springframework.security: TRACE
+resimed:
+  keycloak:
+    admin-url: http://localhost:8180/admin/realms/resimed
 
 
 

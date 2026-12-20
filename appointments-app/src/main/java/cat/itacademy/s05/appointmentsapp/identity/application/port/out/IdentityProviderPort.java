@@ -7,6 +7,6 @@ public interface IdentityProviderPort {
 
     KeycloakUserId createAccount(Email email);
     void sendAccountSetupEmail(KeycloakUserId keycloakUserId);
-    void deleteUserAccount(KeycloakUserId userId);
+    void deleteUserAccount(KeycloakUserId keycloakUserId);
 
 }
