@@ -28,6 +28,19 @@
       "publicClient": true,
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": true
+    },
+    {
+      "clientId": "resimed-backend",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-only-backend-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": ["basic", "roles", "kc-admin-api"],
+      "optionalClientScopes": []
     }
   ],
   "users": [
@@ -42,6 +55,14 @@
       "credentials": [
         {"type": "password", "value": "test-password", "temporary": false}
       ]
+    },
+    {
+      "username": "service-account-resimed-backend",
+      "enabled": true,
+      "serviceAccountClientId": "resimed-backend",
+      "clientRoles": {
+        "realm-management": ["manage-users"]
+      }
     }
   ]
 }
