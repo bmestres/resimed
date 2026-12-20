@@ -1,6 +1,16 @@
 spring:
   security:
     oauth2:
+      client:
+        registration:
+          keycloak-admin:
+            provider: keycloak
+            client-id: resimed-backend
+            client-secret: ${KEYCLOAK_BACKEND_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            token-uri: ${KEYCLOAK_ISSUER_URI}/protocol/openid-connect/token
       resourceserver:
         jwt:
           issuer-uri: ${KEYCLOAK_ISSUER_URI}
@@ -19,4 +29,8 @@ spring:
     open-in-view: false
   flyway:
     validate-migration-naming: true
+
+resimed:
+  keycloak:
+    admin-url: ${KEYCLOAK_ADMIN_URL}
 

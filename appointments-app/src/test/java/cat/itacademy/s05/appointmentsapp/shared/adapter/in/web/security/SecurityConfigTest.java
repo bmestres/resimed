@@ -4,6 +4,7 @@ import cat.itacademy.s05.appointmentsapp.carehome.adapter.in.web.CareHomeControl
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -14,7 +15,9 @@ import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.oauth2.jwt.BadJwtException;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -43,6 +46,15 @@ class SecurityConfigTest {
 
     @MockitoBean
     Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter;
+
+    @MockitoBean
+    JwtDecoder jwtDecoder;
+
+    @BeforeEach
+    void setup() {
+        when(jwtDecoder.decode(any()))
+                .thenThrow(new BadJwtException("Invalid token"));
+    }
 
     @Test
     void registerCareHomeAsAdminShouldBeAllowed() throws Exception {

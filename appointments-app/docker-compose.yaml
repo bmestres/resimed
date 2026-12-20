@@ -28,6 +28,11 @@ services:
     volumes:
       - ./keycloak:/opt/keycloak/data/import:ro
 
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "8025:8025"
+
 volumes:
   postgres-data:
 

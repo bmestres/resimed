@@ -52,18 +52,18 @@ public class SecurityConfig {
     @Bean
     JwtDecoder jwtDecoder(OAuth2ResourceServerProperties properties) {
 
-        var issuerUri = Objects.requireNonNull(properties.getJwt().getIssuerUri(), "spring.security.oauth2.resourceserver.jwt.issuer-uri must be set");
+        var issuerUri = Objects.requireNonNull(properties.getJwt().getIssuerUri(),
+                "spring.security.oauth2.resourceserver.jwt.issuer-uri must be set");
 
-        var decoder = NimbusJwtDecoder
+        return new SupplierJwtDecoder(()-> {var decoder = NimbusJwtDecoder
                 .withIssuerLocation(issuerUri)
                 .build();
 
-        var validator = JwtValidators.createDefaultWithValidators(
+        decoder.setJwtValidator(JwtValidators.createDefaultWithValidators(
                 new JwtIssuerValidator(issuerUri),
-                new JwtAudienceValidator("resimed-api"));
-
-        decoder.setJwtValidator(validator);
+                new JwtAudienceValidator("resimed-api")));
 
         return decoder;
+    });
     }
 }
