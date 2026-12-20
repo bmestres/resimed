@@ -18,6 +18,13 @@
   "failureFactor": 5,
   "passwordPolicy": "length(12) and notUsername and notEmail",
 
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@resimed.dev",
+    "fromDisplayName": "ResiMed"
+  },
+
   "clients": [
     {
       "clientId": "resimed-spa",
@@ -48,6 +55,19 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "resimed-backend",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-only-backend-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": ["basic", "roles", "kc-admin-api"],
+      "optionalClientScopes": []
     }
   ],
 
@@ -63,6 +83,14 @@
       "credentials": [
         {"type":  "password", "value":  "dev-only-admin-password", "temporary":  false}
       ]
+    },
+    {
+      "username": "service-account-resimed-backend",
+      "enabled": true,
+      "serviceAccountClientId": "resimed-backend",
+      "clientRoles": {
+        "realm-management": ["manage-users"]
+      }
     }
   ]
 }

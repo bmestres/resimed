@@ -1,0 +1,39 @@
+# Keycloak Admin API by hand, as the backend client "resimed-backend" (dev only).
+# Run the requests one at a time, in order. Emails arrive in Mailpit: http://localhost:8025
+
+### 1. Backend token (client credentials)
+POST http://localhost:8180/realms/resimed/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=resimed-backend&client_secret=dev-only-backend-secret
+
+> {% client.global.set("adminToken", response.body.access_token); %}
+
+### 2. Create a user (run it twice: the second time must be 409)
+POST http://localhost:8180/admin/realms/resimed/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "username": "ana@carehome-a.com",
+  "email": "ana@carehome-a.com",
+  "enabled": true
+}
+
+> {%
+    const location = response.headers.valueOf("Location");
+    if (location) {
+        client.global.set("userId", location.substring(location.lastIndexOf("/") + 1));
+    }
+%}
+
+### 3. Send the "set your password" email
+PUT http://localhost:8180/admin/realms/resimed/users/{{userId}}/execute-actions-email
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+["UPDATE_PASSWORD", "VERIFY_EMAIL"]
+
+### 4. Delete the user (the compensation when saving in the app fails)
+DELETE http://localhost:8180/admin/realms/resimed/users/{{userId}}
+Authorization: Bearer {{adminToken}}
