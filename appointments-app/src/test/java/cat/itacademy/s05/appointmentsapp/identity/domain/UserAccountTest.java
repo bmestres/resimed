@@ -25,7 +25,7 @@ class UserAccountTest {
         UserAccount testUserAccount = UserAccount.create(testUserAccountId, keycloakUserId, testEmail, testRole, testCreatedAt);
 
         UserAccount expectedUserAccount = UserAccount.recreate(testUserAccountId, testEmail,
-                null, testRole, false, testCreatedAt, null);
+                null, testRole, false, testCreatedAt, keycloakUserId);
 
         assertThat(testUserAccount).usingRecursiveComparison().isEqualTo(expectedUserAccount);
     }

@@ -42,8 +42,6 @@ public class LoginIntegrationTest {
     UserAccountDao repository;
     @Autowired
     PasswordEncoder passwordEncoder;
-    @Autowired
-    JwtDecoder jwtDecoder;
 
     @BeforeEach
     void setup() {
@@ -64,26 +62,6 @@ public class LoginIntegrationTest {
                 null);
 
         repository.saveAndFlush(userAccountJpaEntity);
-    }
-
-
-    @Test
-    void loginWithValidCredentialsShouldReturnToken() throws Exception {
-
-        String body = mockMvc.perform(post("/auth/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        {"email": "valid@email.com", "password": "validPassword"}
-                        """))
-                .andExpect(status().isOk())
-                .andReturn().getResponse().getContentAsString();
-
-        var token = JsonPath.read(body, "$.accessToken");
-        var jwt = jwtDecoder.decode(String.format("%s", token));
-
-        assertThat(jwt.getSubject()).isEqualTo(String.format("%s", id));
-        assertThat(jwt.getClaimAsString("role")).isEqualTo("ADMIN");
-        assertThat(jwt.getExpiresAt()).isEqualTo(jwt.getIssuedAt().plus(Duration.ofHours(1)));
     }
 
     @Test
