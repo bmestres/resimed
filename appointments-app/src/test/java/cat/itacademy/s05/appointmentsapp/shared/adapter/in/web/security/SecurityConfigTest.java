@@ -2,6 +2,7 @@ package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web.security;
 
 import cat.itacademy.s05.appointmentsapp.carehome.adapter.in.web.CareHomeController;
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
+import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -18,9 +19,14 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.UUID;
+
 import static org.hamcrest.Matchers.startsWith;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
@@ -37,6 +43,43 @@ class SecurityConfigTest {
 
     @MockitoBean
     Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter;
+
+    @Test
+    void registerCareHomeAsAdminShouldBeAllowed() throws Exception {
+
+        when(registerCareHomeUseCase.register(any()))
+                .thenReturn(new CareHomeId(UUID.randomUUID()));
+
+        mockMvc.perform(post("/care-homes")
+                .with(user("admin").roles(Role.ADMIN.name()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"name": "Care Home A"}
+                        """))
+                .andExpect(status().isOk());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = Role.class, names = {"STAFF", "REFERENT"})
+    void registerCareHomeWithOtherRoleShouldBeForbidden(Role role) throws Exception {
+        mockMvc.perform(post("/care-homes")
+                        .with(user("user").roles(role.name()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                            {"name": "Care Home A"}
+                            """))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void registerCareHomeWithoutTokenShouldReturnUnauthorized() throws Exception {
+        mockMvc.perform(post("/care-homes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                            {"name": "Care Home A"}
+                            """))
+                .andExpect(status().isUnauthorized());
+    }
 
     @Test
     void requestWithoutTokenShouldReturnUnauthorized() throws Exception {

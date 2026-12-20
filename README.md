@@ -43,11 +43,11 @@ curl -i http://localhost:8080/any/path
 
 ### Configuration
 
-| Variable     | Required      | Description                                   |
-|--------------|---------------|-----------------------------------------------|
-| `JWT_SECRET` | outside `dev` | HS256 signing secret, at least 32 characters. |
+| Variable              | Required      | Description                                                                               |
+|-----------------------|---------------|-------------------------------------------------------------------------------------------|
+| `KEYCLOAK_ISSUER_URI` | outside `dev` | URL of the Keycloak realm the API trusts, e.g. `https://<keycloak-host>/realms/resimed`. |
 
-The `dev` and `test` profiles provide a non-secret placeholder. Real secrets are never committed.
+The `dev` and `test` profiles point to the local Keycloak. Real secrets are never committed.
 
 ## Run the tests
 
