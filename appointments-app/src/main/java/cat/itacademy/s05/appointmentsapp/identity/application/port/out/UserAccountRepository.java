@@ -8,6 +8,7 @@ import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import java.util.Optional;
 
 public interface UserAccountRepository {
+    void save(UserAccount userAccount);
     Optional<UserAccount> findByEmail(Email email);
     Optional<UserAccount> findById(UserAccountId id);
     Optional<UserAccount> findByKeycloakUserId(KeycloakUserId keycloakUserId);

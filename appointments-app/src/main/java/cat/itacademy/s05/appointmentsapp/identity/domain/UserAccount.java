@@ -63,7 +63,7 @@ public class UserAccount {
     }
 
     public static UserAccount create(UserAccountId id, KeycloakUserId keycloakUserId, Email email, Role role, Instant createdAt) {
-        return new UserAccount(id, keycloakUserId, email, null, role, false, createdAt);
+        return new UserAccount(id, keycloakUserId, email, null, role, true, createdAt);
     }
 
     public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash, Role role, boolean active, Instant createdAt, KeycloakUserId keycloakUserId) {
