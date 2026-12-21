@@ -9,26 +9,50 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CareHomeTest {
 
-    private final CareHomeId validId = new CareHomeId(UUID.randomUUID());
-    private final Instant validCreatedAt = Instant.parse("1970-01-01T00:00:00Z");
+    private static final CareHomeId VALID_ID = new CareHomeId(UUID.randomUUID());
+    private static final Instant VALID_CREATED_AT = Instant.parse("1970-01-01T00:00:00Z");
 
     @Test
     void createWithValidParametersReturnsAnActiveCareHome() {
 
         String validName = "Valid Name";
-        var currentCareHome = CareHome.create(validId, validName, validCreatedAt);
+        var currentCareHome = CareHome.create(VALID_ID, validName, VALID_CREATED_AT);
 
-        assertEquals(validId, currentCareHome.getId());
+        assertEquals(VALID_ID, currentCareHome.getId());
         assertEquals(validName, currentCareHome.getName());
         assertTrue(currentCareHome.isActive() );
-        assertEquals(validCreatedAt, currentCareHome.getCreatedAt());
+        assertEquals(VALID_CREATED_AT, currentCareHome.getCreatedAt());
     }
 
     @Test
     void createWithInvalidNameShouldThrowException() {
 
-        assertThrows(IllegalArgumentException.class, ()-> CareHome.create(validId, "  ", validCreatedAt));
-
+        assertThrows(IllegalArgumentException.class, ()-> CareHome.create(VALID_ID, "  ", VALID_CREATED_AT));
     }
+
+    @Test
+    void recreateWithValidParametersReturnsAnActiveCareHome() {
+
+        String validName = "Valid Name";
+        var currentCareHome = CareHome.recreate(VALID_ID, validName, true, VALID_CREATED_AT);
+
+        assertEquals(VALID_ID, currentCareHome.getId());
+        assertEquals(validName, currentCareHome.getName());
+        assertTrue(currentCareHome.isActive() );
+        assertEquals(VALID_CREATED_AT, currentCareHome.getCreatedAt());
+    }
+
+    @Test
+    void recreateWithValidParametersReturnsAnInactiveCareHome() {
+
+        String validName = "Valid Name";
+        var currentCareHome = CareHome.recreate(VALID_ID, validName, false, VALID_CREATED_AT);
+
+        assertEquals(VALID_ID, currentCareHome.getId());
+        assertEquals(validName, currentCareHome.getName());
+        assertFalse(currentCareHome.isActive() );
+        assertEquals(VALID_CREATED_AT, currentCareHome.getCreatedAt());
+    }
+
 
 }

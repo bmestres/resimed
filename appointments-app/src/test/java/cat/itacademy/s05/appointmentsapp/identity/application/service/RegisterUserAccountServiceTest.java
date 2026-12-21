@@ -98,7 +98,7 @@ class RegisterUserAccountServiceTest {
 
         Email existingEmail = new Email("email@resimed.com");
         Role validRole = Role.STAFF;
-        
+
         when(repository.findByEmail(existingEmail)).thenReturn(Optional.empty());
         when(identityProvider.createAccount(existingEmail)).thenThrow(new EmailAlreadyExistsException());
 
