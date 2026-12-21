@@ -58,7 +58,7 @@ class StaffTest {
         assertThrows(IllegalArgumentException.class, ()-> Staff.recreate(VALID_ID, null, VALID_USER_ACCOUNT_ID, VALID_CREATED_AT));
     }
 
-    static Stream<Arguments> argumentsWithOneNull() {
+    private static Stream<Arguments> argumentsWithOneNull() {
         return Stream.of(
                 Arguments.of("id", null, VALID_CARE_HOME_ID, VALID_USER_ACCOUNT_ID, VALID_CREATED_AT),
                 Arguments.of("careHomeId", VALID_ID, null, VALID_USER_ACCOUNT_ID, VALID_CREATED_AT),
