@@ -43,4 +43,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 HttpStatus.BAD_REQUEST, "Invalid request data"
         );
     }
+
+    @ExceptionHandler
+    ProblemDetail handleDuplicateNames(GlobalExceptionHandler e) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "Name already exists"
+        );
+    }
 }
