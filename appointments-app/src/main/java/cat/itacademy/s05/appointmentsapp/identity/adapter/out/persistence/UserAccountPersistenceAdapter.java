@@ -17,6 +17,12 @@ public class UserAccountPersistenceAdapter implements UserAccountRepository {
     }
 
     @Override
+    public void save(UserAccount userAccount) {
+
+        this.dao.save(UserAccountMapper.toEntity(userAccount));
+    }
+
+    @Override
     public Optional<UserAccount> findByEmail(Email email) {
 
         var userAccountJpaEntity = dao.findByEmail(email.value());
