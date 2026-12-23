@@ -4,6 +4,9 @@ import cat.itacademy.s05.appointmentsapp.carehome.adapter.in.web.CareHomeControl
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
+import cat.itacademy.s05.appointmentsapp.staff.adapter.in.web.StaffController;
+import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaffUseCase;
+import cat.itacademy.s05.appointmentsapp.staff.domain.StaffId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -33,13 +36,16 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
-@WebMvcTest(CareHomeController.class)
+@WebMvcTest({CareHomeController.class, StaffController.class})
 @Import(SecurityConfig.class)
 @ActiveProfiles("test")
 class SecurityConfigTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private RegisterStaffUseCase registerStaffUseCase;
 
     @MockitoBean
     private RegisterCareHomeUseCase registerCareHomeUseCase;
@@ -66,7 +72,9 @@ class SecurityConfigTest {
                 .with(user("admin").roles(Role.ADMIN.name()))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        {"name": "Care Home A"}
+                        {
+                        "name": "Care Home A"
+                        }
                         """))
                 .andExpect(status().isOk());
     }
@@ -78,7 +86,9 @@ class SecurityConfigTest {
                         .with(user("user").roles(role.name()))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                            {"name": "Care Home A"}
+                            {
+                            "name": "Care Home A"
+                            }
                             """))
                 .andExpect(status().isForbidden());
     }
@@ -88,7 +98,9 @@ class SecurityConfigTest {
         mockMvc.perform(post("/care-homes")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                            {"name": "Care Home A"}
+                            {
+                            "name": "Care Home A"
+                            }
                             """))
                 .andExpect(status().isUnauthorized());
     }
@@ -142,5 +154,50 @@ class SecurityConfigTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.status").value(403))
                 .andExpect(jsonPath("$.detail").value("Permission denied"));
+    }
+
+    @Test
+    void registerStaffAsAdminShouldBeAllowed() throws Exception {
+
+        when(registerStaffUseCase.register(any()))
+                .thenReturn(new StaffId(UUID.randomUUID()));
+
+        mockMvc.perform(post("/care-homes/{id}/staff", UUID.randomUUID())
+                .with(user("admin").roles(Role.ADMIN.name()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                        "email": "name@carehome-name.com"
+                        }
+                        """))
+                .andExpect(status().isOk());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = Role.class, names = {"STAFF", "REFERENT"})
+    void nonAdminsShouldNotBeAllowedToRegisterStaff(Role role) throws Exception {
+
+        mockMvc.perform(post("/care-homes/{id}/staff", UUID.randomUUID())
+                .with(user("user").roles(role.name()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                        "email": "name@carehome-name.com"
+                        }
+                        """))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void registerStaffWithoutTokenShouldReturnUnauthorized() throws Exception {
+
+        mockMvc.perform(post("/care-homes/{id}/staff", UUID.randomUUID())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                        "email": "name@carehome-name.com"
+                        }
+                        """))
+                .andExpect(status().isUnauthorized());
     }
 }

@@ -3,6 +3,19 @@
 ResiMed lets Care Homes and family Referents see the medical appointments of Residents,
 received automatically from the hospitals and clinics (origins) that schedule them.
 
+## How it works
+
+- An origin sends an appointment over HTTP. It appears in the Care Home's agenda, which covers all its
+  Residents, and in the agenda of the Resident's Referent.
+- A Resident has at most one Referent: a relative, a legal representative or the Resident themselves.
+  A Referent with several Residents chooses one at a time.
+- Appointments are accepted only through a connection between the Resident and the origin, authorized by
+  whoever holds the rights to the data: the Resident or their legal representative
+  ([ADR 0004](appointments-app/docs/adr/0004-connection-and-data-rights.md)).
+- Staff can add appointments by hand for every Resident, with or without a connection or a Referent.
+
+The MVP includes staff, Residents, Referents and origins. The origins are mocks, as real hospitals cannot be connected.
+
 This repository contains the backend API: `appointments-app`.
 
 ## Tech stack

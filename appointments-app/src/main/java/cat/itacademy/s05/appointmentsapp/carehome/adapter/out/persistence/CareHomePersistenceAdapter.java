@@ -2,6 +2,7 @@ package cat.itacademy.s05.appointmentsapp.carehome.adapter.out.persistence;
 
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHome;
+import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 
 public class CareHomePersistenceAdapter implements CareHomeRepository {
 
@@ -19,5 +20,10 @@ public class CareHomePersistenceAdapter implements CareHomeRepository {
     @Override
     public boolean existsByName(String name) {
         return this.dao.existsByName(name);
+    }
+
+    @Override
+    public boolean existsById(CareHomeId id) {
+        return this.dao.existsById(id.value());
     }
 }

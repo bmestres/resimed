@@ -38,6 +38,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         authorize -> authorize
                                 .requestMatchers(HttpMethod.POST, "/care-homes").hasRole(Role.ADMIN.name())
+                                .requestMatchers(HttpMethod.POST, "/care-homes/*/staff").hasRole(Role.ADMIN.name())
                                 .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                                 .anyRequest().denyAll())
                 .oauth2ResourceServer(
