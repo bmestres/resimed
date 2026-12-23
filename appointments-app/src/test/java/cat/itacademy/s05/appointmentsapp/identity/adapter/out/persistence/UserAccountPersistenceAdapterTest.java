@@ -1,6 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence;
 
 import cat.itacademy.s05.appointmentsapp.TestcontainersConfig;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
@@ -26,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class UserAccountPersistenceAdapterTest {
 
     @Autowired
-    private UserAccountPersistenceAdapter userAccountPersistenceAdapter;
+    private UserAccountRepository userAccountPersistenceAdapter;
 
     @Autowired
     private TestEntityManager entityManager;

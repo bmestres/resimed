@@ -2,6 +2,7 @@ package cat.itacademy.s05.appointmentsapp.carehome.application.service;
 
 import cat.itacademy.s05.appointmentsapp.carehome.application.CareHomeNameAlreadyExistsException;
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeCommand;
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.in.RegisterCareHomeUseCase;
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHome;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
@@ -25,21 +26,21 @@ import static org.mockito.Mockito.*;
 class RegisterCareHomeServiceTest {
 
     @Mock
-    CareHomeRepository careHomePort;
+    private CareHomeRepository careHomePort;
 
     @Mock
-    IdGeneratorPort idGenerator;
+    private IdGeneratorPort idGenerator;
 
-    private RegisterCareHomeService registerCareHomeService;
+    private RegisterCareHomeUseCase registerCareHomeService;
 
-    private static final Clock clock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
+    private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
 
-    RegisterCareHomeCommand command;
+    private RegisterCareHomeCommand command;
 
     @BeforeEach
     void setup() {
 
-        this.registerCareHomeService = new RegisterCareHomeService(careHomePort, idGenerator, clock);
+        this.registerCareHomeService = new RegisterCareHomeService(careHomePort, idGenerator, FIXED_CLOCK);
 
         this.command = new RegisterCareHomeCommand("Valid name");
     }

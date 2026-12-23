@@ -13,13 +13,13 @@ import java.time.Instant;
 
 public class RegisterCareHomeService implements RegisterCareHomeUseCase {
 
-    private final CareHomeRepository careHomeRepository;
+    private final CareHomeRepository repository;
     private final IdGeneratorPort idGenerator;
     private final Clock clock;
 
     public RegisterCareHomeService(CareHomeRepository careHomeRepository, IdGeneratorPort idGeneratorPort, Clock clock) {
 
-        this.careHomeRepository = careHomeRepository;
+        this.repository = careHomeRepository;
         this.idGenerator = idGeneratorPort;
         this.clock = clock;
     }
@@ -27,7 +27,7 @@ public class RegisterCareHomeService implements RegisterCareHomeUseCase {
     @Override
     public CareHomeId register(RegisterCareHomeCommand command) {
 
-        if(this.careHomeRepository.existsByName(command.name())) {
+        if(this.repository.existsByName(command.name())) {
             throw new CareHomeNameAlreadyExistsException();
         }
 
@@ -35,7 +35,7 @@ public class RegisterCareHomeService implements RegisterCareHomeUseCase {
 
         var careHome = CareHome.create(id, command.name(), Instant.now(clock));
 
-        careHomeRepository.save(careHome);
+        repository.save(careHome);
 
         return id;
     }

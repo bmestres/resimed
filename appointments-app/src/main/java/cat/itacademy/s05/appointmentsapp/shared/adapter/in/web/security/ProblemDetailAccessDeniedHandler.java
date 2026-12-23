@@ -15,7 +15,7 @@ import java.io.IOException;
 
 public class ProblemDetailAccessDeniedHandler implements AccessDeniedHandler {
 
-    private final BearerTokenAccessDeniedHandler bearerTokenAccessDeniedHandler = new BearerTokenAccessDeniedHandler();
+    private final AccessDeniedHandler bearerTokenAccessDeniedHandler = new BearerTokenAccessDeniedHandler();
     private final JsonMapper jsonMapper;
 
     public ProblemDetailAccessDeniedHandler(JsonMapper jsonMapper) {
