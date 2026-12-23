@@ -1,6 +1,8 @@
 package cat.itacademy.s05.appointmentsapp.shared.adapter.in.web;
 
 import cat.itacademy.s05.appointmentsapp.carehome.application.CareHomeNameAlreadyExistsException;
+import cat.itacademy.s05.appointmentsapp.identity.application.EmailAlreadyExistsException;
+import cat.itacademy.s05.appointmentsapp.staff.application.CareHomeNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -49,6 +51,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleDuplicateNames(CareHomeNameAlreadyExistsException e) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT, "Care home name already exists"
+        );
+    }
+
+    @ExceptionHandler
+    ProblemDetail handleNonExistingHome(CareHomeNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, "Care home not found"
+        );
+    }
+
+    @ExceptionHandler
+    ProblemDetail handleExistingEmail(EmailAlreadyExistsException e) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "Email already exists"
         );
     }
 }
