@@ -1,6 +1,7 @@
 package cat.itacademy.s05.appointmentsapp.identity.application.service;
 
 import cat.itacademy.s05.appointmentsapp.identity.application.EmailAlreadyExistsException;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.in.RegisterUserAccountUseCase;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IdentityProviderPort;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
@@ -40,7 +41,7 @@ class RegisterUserAccountServiceTest {
 
     private static final Clock clock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
 
-    private RegisterUserAccountService registerUserAccountService;
+    private RegisterUserAccountUseCase registerUserAccountService;
 
     @BeforeEach
     void setup() {

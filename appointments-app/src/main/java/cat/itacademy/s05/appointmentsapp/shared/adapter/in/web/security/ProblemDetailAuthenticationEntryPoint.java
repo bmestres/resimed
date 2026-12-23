@@ -15,7 +15,7 @@ import java.io.IOException;
 
 public class ProblemDetailAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
-    private final BearerTokenAuthenticationEntryPoint bearerTokenAuthenticationEntryPoint = new BearerTokenAuthenticationEntryPoint();
+    private final AuthenticationEntryPoint bearerTokenAuthenticationEntryPoint = new BearerTokenAuthenticationEntryPoint();
     private final JsonMapper jsonMapper;
 
     public ProblemDetailAuthenticationEntryPoint(JsonMapper jsonMapper) {

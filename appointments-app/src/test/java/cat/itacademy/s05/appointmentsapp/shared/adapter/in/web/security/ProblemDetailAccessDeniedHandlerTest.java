@@ -8,6 +8,7 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -16,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ProblemDetailAccessDeniedHandlerTest {
 
     private final JsonMapper jsonMapper = JsonMapper.builder().build();
-    private final ProblemDetailAccessDeniedHandler handler = new ProblemDetailAccessDeniedHandler(jsonMapper);
+    private final AccessDeniedHandler handler = new ProblemDetailAccessDeniedHandler(jsonMapper);
 
     @Test
     void accessDeniedShouldBeWrittenAsProblemDetail() throws Exception {

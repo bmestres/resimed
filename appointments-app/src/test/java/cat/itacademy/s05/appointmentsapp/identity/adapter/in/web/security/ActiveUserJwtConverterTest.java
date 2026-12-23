@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
 
@@ -29,7 +31,7 @@ class ActiveUserJwtConverterTest {
     @Mock
     private UserAccountRepository userAccountRepositoryMock;
 
-    private ActiveUserJwtConverter converter;
+    private Converter<Jwt, AbstractAuthenticationToken> converter;
     private final UserAccountId id = new UserAccountId(UUID.randomUUID());
     private final KeycloakUserId keycloakUserId = new KeycloakUserId(UUID.randomUUID().toString());
 
