@@ -33,7 +33,7 @@ The backend is a stateless Spring Boot service (containers on ECS Fargate). The 
 
 ## Origins (not people)
 
-Origins authenticate with an opaque API key (`Authorization: Bearer ...`). The origin is deduced from the key. Only a **SHA-256 hash** is stored (the keys are long random values, so a slow hash is unnecessary). Keys can be rotated and revoked by an administrator. The event endpoint always answers `202`.
+Origins authenticate with an opaque API key (`Authorization: Bearer ...`). The origin is deduced from the key. Only a **SHA-256 hash** is stored (the keys are long random values, so a slow hash is unnecessary). Keys can be rotated and revoked by an administrator. The event endpoint answers `401` for an invalid or revoked key, `400` for an invalid body and `202` otherwise, whether the event is accepted or discarded (amended 2026-12-23). Who can authorize a connection is decided in [ADR 0004](0004-connection-and-data-rights.md).
 
 ## Alternatives considered
 

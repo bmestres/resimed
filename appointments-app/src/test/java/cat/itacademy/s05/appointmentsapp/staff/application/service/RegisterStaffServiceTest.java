@@ -1,14 +1,15 @@
 package cat.itacademy.s05.appointmentsapp.staff.application.service;
 
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.in.RegisterUserAccountUseCase;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
+import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import cat.itacademy.s05.appointmentsapp.staff.application.CareHomeNotFoundException;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaffCommand;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaffUseCase;
-import cat.itacademy.s05.appointmentsapp.staff.application.port.out.CareHomeLookupPort;
-import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffAccountPort;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffRepository;
 import cat.itacademy.s05.appointmentsapp.staff.domain.StaffId;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,10 +37,10 @@ class RegisterStaffServiceTest {
     private StaffRepository repositoryMock;
 
     @Mock
-    private CareHomeLookupPort careHomeLookupMock;
+    private CareHomeRepository careHomeRepositoryMock;
 
     @Mock
-    private StaffAccountPort staffAccountMock;
+    private RegisterUserAccountUseCase registerUseCaseMock;
 
     @Mock
     private IdGeneratorPort idGeneratorMock;
@@ -58,29 +59,28 @@ class RegisterStaffServiceTest {
 
     @BeforeEach
     void setup() {
-        this.service = new RegisterStaffService(repositoryMock, careHomeLookupMock, staffAccountMock, FIXED_CLOCK, idGeneratorMock);
+        this.service = new RegisterStaffService(repositoryMock, careHomeRepositoryMock, registerUseCaseMock, FIXED_CLOCK, idGeneratorMock);
     }
 
     @Test
     void registerWithNonExistingCareHomeShouldReturnExpectedException() {
 
-        when(this.careHomeLookupMock.exists(REGISTER_STAFF_COMMAND.careHomeId()))
+        when(this.careHomeRepositoryMock.existsById(REGISTER_STAFF_COMMAND.careHomeId()))
                 .thenReturn(false);
 
         assertThrows(CareHomeNotFoundException.class, () -> service.register(REGISTER_STAFF_COMMAND));
 
-        verify(staffAccountMock, never()).registerAccount(any());
+        verify(registerUseCaseMock, never()).register(any(), any());
         verify(repositoryMock, never()).save(any());
     }
-
 
     @Test
     void registerWithValidPreconditionsShouldSaveStaffInstanceAndReturnExpectedId() {
 
-        when(this.careHomeLookupMock.exists(REGISTER_STAFF_COMMAND.careHomeId()))
+        when(this.careHomeRepositoryMock.existsById(REGISTER_STAFF_COMMAND.careHomeId()))
                 .thenReturn(true);
 
-        when(staffAccountMock.registerAccount(REGISTER_STAFF_COMMAND.email()))
+        when(registerUseCaseMock.register(REGISTER_STAFF_COMMAND.email(), Role.STAFF))
                 .thenReturn(VALID_USER_ACCOUNT_ID);
 
         when(idGeneratorMock.generate())

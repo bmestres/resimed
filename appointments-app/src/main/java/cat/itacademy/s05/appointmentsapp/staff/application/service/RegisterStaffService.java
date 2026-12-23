@@ -1,11 +1,12 @@
 package cat.itacademy.s05.appointmentsapp.staff.application.service;
 
+import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
+import cat.itacademy.s05.appointmentsapp.identity.application.port.in.RegisterUserAccountUseCase;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
+import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
 import cat.itacademy.s05.appointmentsapp.staff.application.CareHomeNotFoundException;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaffCommand;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaffUseCase;
-import cat.itacademy.s05.appointmentsapp.staff.application.port.out.CareHomeLookupPort;
-import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffAccountPort;
 import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffRepository;
 import cat.itacademy.s05.appointmentsapp.staff.domain.Staff;
 import cat.itacademy.s05.appointmentsapp.staff.domain.StaffId;
@@ -16,19 +17,19 @@ import java.time.Instant;
 public class RegisterStaffService implements RegisterStaffUseCase {
 
     private final StaffRepository repository;
-    private final CareHomeLookupPort careHomeLookup;
-    private final StaffAccountPort staffAccount;
+    private final CareHomeRepository careHomeRepository;
+    private final RegisterUserAccountUseCase registerUserAccountUseCase;
     private final Clock clock;
     private final IdGeneratorPort idGenerator;
 
     public RegisterStaffService(StaffRepository repository,
-                                CareHomeLookupPort careHomeLookup,
-                                StaffAccountPort staffAccount,
+                                CareHomeRepository careHomeRepository,
+                                RegisterUserAccountUseCase registerUserAccountUseCase,
                                 Clock clock,
                                 IdGeneratorPort idGenerator) {
         this.repository = repository;
-        this.careHomeLookup = careHomeLookup;
-        this.staffAccount = staffAccount;
+        this.careHomeRepository = careHomeRepository;
+        this.registerUserAccountUseCase = registerUserAccountUseCase;
         this.clock = clock;
         this.idGenerator = idGenerator;
     }
@@ -36,11 +37,11 @@ public class RegisterStaffService implements RegisterStaffUseCase {
     @Override
     public StaffId register(RegisterStaffCommand registerStaffCommand) {
 
-        if(!this.careHomeLookup.exists(registerStaffCommand.careHomeId())) {
+        if(!this.careHomeRepository.existsById(registerStaffCommand.careHomeId())) {
             throw new CareHomeNotFoundException();
         }
 
-        var userAccountId = this.staffAccount.registerAccount(registerStaffCommand.email());
+        var userAccountId = this.registerUserAccountUseCase.register(registerStaffCommand.email(), Role.STAFF);
 
         var staffId = new StaffId(idGenerator.generate());
 
