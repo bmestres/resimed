@@ -13,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class UserAccountTest {
     private final Instant testCreatedAt = Instant.parse("1970-01-01T00:00:00Z");
     private final Role testRole = Role.REFERENT;
-    private final PasswordHash testPasswordHash = new PasswordHash("testPasswordHash");
     private final Email testEmail = new Email("test@email.com");
     private final UserAccountId testUserAccountId = new UserAccountId(UUID.randomUUID());
     private final KeycloakUserId keycloakUserId = new KeycloakUserId("KeycloakUserId");
@@ -24,7 +23,7 @@ class UserAccountTest {
         UserAccount testUserAccount = UserAccount.create(testUserAccountId, keycloakUserId, testEmail, testRole, testCreatedAt);
 
         UserAccount expectedUserAccount = UserAccount.recreate(testUserAccountId, testEmail,
-                null, testRole, true, testCreatedAt, keycloakUserId);
+                testRole, true, testCreatedAt, keycloakUserId);
 
         assertThat(testUserAccount).usingRecursiveComparison().isEqualTo(expectedUserAccount);
     }
@@ -32,12 +31,11 @@ class UserAccountTest {
     @Test
     void recreateShouldReturnExpectedInstance() {
 
-        UserAccount testUserAccount = UserAccount.recreate(testUserAccountId, testEmail, testPasswordHash,
+        UserAccount testUserAccount = UserAccount.recreate(testUserAccountId, testEmail,
                 testRole, true, testCreatedAt, null);
 
         assertThat(testUserAccount.getId()).isEqualTo(testUserAccountId);
         assertThat(testUserAccount.getEmail()).isEqualTo(testEmail);
-        assertThat(testUserAccount.getPasswordHash()).isEqualTo(Optional.of(testPasswordHash));
         assertThat(testUserAccount.getRole()).isEqualTo(testRole);
         assertTrue(testUserAccount.isActive());
         assertThat(testUserAccount.getCreatedAt()).isEqualTo(testCreatedAt);

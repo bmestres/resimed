@@ -11,7 +11,6 @@ public class UserAccount {
     private final UserAccountId id;
     private final KeycloakUserId keycloakUserId;
     private final Email email;
-    private final PasswordHash passwordHash;
     private final Role role;
     private final boolean active;
     private final Instant createdAt;
@@ -19,7 +18,6 @@ public class UserAccount {
     private UserAccount(UserAccountId id,
                         KeycloakUserId keycloakUserId,
                         Email email,
-                        PasswordHash passwordHash,
                         Role role,
                         boolean active,
                         Instant createdAt) {
@@ -29,7 +27,6 @@ public class UserAccount {
         this.id = id;
         this.keycloakUserId = keycloakUserId;
         this.email = email;
-        this.passwordHash = passwordHash;
         this.active = active;
         this.role = role;
         this.createdAt = createdAt;
@@ -42,12 +39,9 @@ public class UserAccount {
     public Optional<KeycloakUserId> getKeycloakUserId() {
         return Optional.ofNullable(keycloakUserId);
     }
+
     public Email getEmail() {
         return this.email;
-    }
-
-    public Optional<PasswordHash> getPasswordHash() {
-        return Optional.ofNullable(this.passwordHash);
     }
 
     public boolean isActive() {
@@ -63,11 +57,11 @@ public class UserAccount {
     }
 
     public static UserAccount create(UserAccountId id, KeycloakUserId keycloakUserId, Email email, Role role, Instant createdAt) {
-        return new UserAccount(id, keycloakUserId, email, null, role, true, createdAt);
+        return new UserAccount(id, keycloakUserId, email, role, true, createdAt);
     }
 
-    public static UserAccount recreate(UserAccountId id, Email email, PasswordHash passwordHash, Role role, boolean active, Instant createdAt, KeycloakUserId keycloakUserId) {
-        return new UserAccount(id, keycloakUserId, email, passwordHash, role, active, createdAt);
+    public static UserAccount recreate(UserAccountId id, Email email, Role role, boolean active, Instant createdAt, KeycloakUserId keycloakUserId) {
+        return new UserAccount(id, keycloakUserId, email, role, active, createdAt);
     }
 
     @Override

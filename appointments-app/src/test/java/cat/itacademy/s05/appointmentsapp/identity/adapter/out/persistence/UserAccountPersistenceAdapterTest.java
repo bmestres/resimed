@@ -3,7 +3,6 @@ package cat.itacademy.s05.appointmentsapp.identity.adapter.out.persistence;
 import cat.itacademy.s05.appointmentsapp.TestcontainersConfig;
 import cat.itacademy.s05.appointmentsapp.identity.application.port.out.UserAccountRepository;
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
-import cat.itacademy.s05.appointmentsapp.identity.domain.PasswordHash;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
@@ -34,7 +33,6 @@ class UserAccountPersistenceAdapterTest {
 
     private final UUID id = UUID.randomUUID();
     private final Email email = new Email("test@email.com");
-    private final String rawPasswordHash = "PasswordHash";
     private final Role role = Role.STAFF;
     private final boolean isActive = true;
     private final Instant createdAt = Instant.parse("1970-01-01T00:00:00Z");
@@ -47,7 +45,6 @@ class UserAccountPersistenceAdapterTest {
         this.userAccountEntity = new UserAccountJpaEntity(
                 this.id,
                 this.email.value(),
-                this.rawPasswordHash,
                 this.role,
                 this.isActive,
                 this.createdAt, null);
@@ -58,7 +55,6 @@ class UserAccountPersistenceAdapterTest {
         this.expectedAccount = UserAccount.recreate(
                 new UserAccountId(this.id),
                 this.email,
-                new PasswordHash(this.rawPasswordHash),
                 this.role,
                 this.isActive,
                 this.createdAt,

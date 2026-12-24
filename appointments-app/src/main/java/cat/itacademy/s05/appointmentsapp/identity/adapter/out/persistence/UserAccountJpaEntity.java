@@ -19,9 +19,6 @@ public class UserAccountJpaEntity {
     @Column(name = "email")
     private String email;
 
-    @Column(name = "password_hash")
-    private String passwordHash;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "role")
     private Role role;
@@ -36,7 +33,6 @@ public class UserAccountJpaEntity {
 
     public UserAccountJpaEntity(UUID id,
                                 String email,
-                                String passwordHash,
                                 Role role,
                                 boolean isActive,
                                 Instant createdAt,
@@ -44,7 +40,6 @@ public class UserAccountJpaEntity {
         this.id = id;
         this.keycloakUserId = keycloakUserId;
         this.email = email;
-        this.passwordHash = passwordHash;
         this.role = role;
         this.isActive = isActive;
         this.createdAt = createdAt;
@@ -60,10 +55,6 @@ public class UserAccountJpaEntity {
 
     public String getEmail() {
         return email;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
     }
 
     public Role getRole() {
