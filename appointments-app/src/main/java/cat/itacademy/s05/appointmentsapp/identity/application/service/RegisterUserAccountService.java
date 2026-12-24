@@ -9,10 +9,12 @@ import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
 import cat.itacademy.s05.appointmentsapp.shared.domain.Role;
+import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.Instant;
 
+@Service
 public class RegisterUserAccountService implements RegisterUserAccountUseCase {
 
     private final UserAccountRepository userAccountRepository;

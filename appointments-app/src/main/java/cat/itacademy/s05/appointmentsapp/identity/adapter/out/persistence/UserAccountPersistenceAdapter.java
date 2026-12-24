@@ -5,9 +5,11 @@ import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.KeycloakUserId;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccount;
 import cat.itacademy.s05.appointmentsapp.identity.domain.UserAccountId;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+@Repository
 public class UserAccountPersistenceAdapter implements UserAccountRepository {
 
     private final UserAccountDao dao;

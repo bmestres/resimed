@@ -10,10 +10,12 @@ import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaff
 import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffRepository;
 import cat.itacademy.s05.appointmentsapp.staff.domain.Staff;
 import cat.itacademy.s05.appointmentsapp.staff.domain.StaffId;
+import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.Instant;
 
+@Service
 public class RegisterStaffService implements RegisterStaffUseCase {
 
     private final StaffRepository repository;

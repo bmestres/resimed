@@ -2,7 +2,9 @@ package cat.itacademy.s05.appointmentsapp.staff.adapter.out.persistence;
 
 import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffRepository;
 import cat.itacademy.s05.appointmentsapp.staff.domain.Staff;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class StaffPersistenceAdapter implements StaffRepository {
 
     private final StaffDao staffDao;
