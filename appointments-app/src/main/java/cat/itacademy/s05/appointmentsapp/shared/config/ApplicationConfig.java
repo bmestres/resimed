@@ -11,11 +11,6 @@ import java.time.Clock;
 public class ApplicationConfig {
 
     @Bean
-    IdGeneratorPort idGeneratorPort() {
-        return new RandomUuidGenerator();
-    }
-
-    @Bean
     Clock clock() {
         return Clock.systemUTC();
     }

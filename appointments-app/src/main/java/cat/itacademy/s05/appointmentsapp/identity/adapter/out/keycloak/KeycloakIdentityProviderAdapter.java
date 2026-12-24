@@ -5,6 +5,8 @@ import cat.itacademy.s05.appointmentsapp.identity.application.port.out.IdentityP
 import cat.itacademy.s05.appointmentsapp.identity.domain.Email;
 import cat.itacademy.s05.appointmentsapp.identity.domain.KeycloakUserId;
 import org.springframework.http.MediaType;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
@@ -39,9 +41,13 @@ public class KeycloakIdentityProviderAdapter implements IdentityProviderPort {
 
             var path = location.getPath();
 
-            return new KeycloakUserId(path.substring(path.lastIndexOf('/') + 1));
+            var userId = new KeycloakUserId(path.substring(path.lastIndexOf('/') + 1));
 
-        } catch (HttpClientErrorException.Conflict e){
+            deleteOnRollback(userId);
+
+            return userId;
+
+        } catch (HttpClientErrorException.Conflict e) {
 
             throw new EmailAlreadyExistsException();
         }
@@ -55,7 +61,6 @@ public class KeycloakIdentityProviderAdapter implements IdentityProviderPort {
                 .body(ACCOUNT_SETUP_ACTIONS)
                 .retrieve()
                 .toBodilessEntity();
-
     }
 
     @Override
@@ -66,8 +71,25 @@ public class KeycloakIdentityProviderAdapter implements IdentityProviderPort {
                     .uri("/users/{id}", userId.value())
                     .retrieve()
                     .toBodilessEntity();
-        } catch (HttpClientErrorException.NotFound e) {
+
+            } catch (HttpClientErrorException.NotFound e) {
+        }
+    }
+
+    private void deleteOnRollback(KeycloakUserId userId) {
+
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            return;
         }
 
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+
+            @Override
+            public void afterCompletion(int status) {
+                if (status == STATUS_ROLLED_BACK) {
+                    deleteUserAccount(userId);
+                }
+            }
+        });
     }
 }

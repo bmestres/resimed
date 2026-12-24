@@ -30,11 +30,6 @@ import java.time.Clock;
 public class IdentityConfig {
 
     @Bean
-    UserAccountRepository userAccountRepository(UserAccountDao userAccountDao) {
-        return new UserAccountPersistenceAdapter(userAccountDao);
-    }
-
-    @Bean
     Converter<Jwt, AbstractAuthenticationToken> activeUserJwtConverter(UserAccountRepository userAccountPort) {
         return new ActiveUserJwtConverter(userAccountPort);
     }
@@ -70,15 +65,6 @@ public class IdentityConfig {
                 .build();
 
         return new KeycloakIdentityProviderAdapter(restClient);
-    }
-
-    @Bean
-    RegisterUserAccountUseCase registerUserAccountUseCase(UserAccountRepository userAccountRepository,
-                                                          IdentityProviderPort identityProvider,
-                                                          IdGeneratorPort idGenerator,
-                                                          Clock clock) {
-
-        return new RegisterUserAccountService(userAccountRepository, identityProvider, idGenerator, clock);
     }
 }
 

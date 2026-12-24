@@ -7,10 +7,12 @@ import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeR
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHome;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
 import cat.itacademy.s05.appointmentsapp.shared.application.port.out.IdGeneratorPort;
+import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.Instant;
 
+@Service
 public class RegisterCareHomeService implements RegisterCareHomeUseCase {
 
     private final CareHomeRepository repository;

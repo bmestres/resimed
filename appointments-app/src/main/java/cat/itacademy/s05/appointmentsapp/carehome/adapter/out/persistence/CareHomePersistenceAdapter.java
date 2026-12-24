@@ -3,7 +3,9 @@ package cat.itacademy.s05.appointmentsapp.carehome.adapter.out.persistence;
 import cat.itacademy.s05.appointmentsapp.carehome.application.port.out.CareHomeRepository;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHome;
 import cat.itacademy.s05.appointmentsapp.carehome.domain.CareHomeId;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class CareHomePersistenceAdapter implements CareHomeRepository {
 
     private final CareHomeDao dao;
