@@ -7,7 +7,7 @@ public record CareHomeId(
 ) {
     public CareHomeId {
         if(value == null) {
-            throw new IllegalArgumentException("Value must not be NULL");
+            throw new IllegalArgumentException("ID Value must not be NULL");
         }
     }
 }

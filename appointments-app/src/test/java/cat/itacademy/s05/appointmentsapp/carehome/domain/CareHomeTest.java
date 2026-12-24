@@ -18,7 +18,7 @@ class CareHomeTest {
     private static final Instant VALID_CREATED_AT = Instant.parse("1970-01-01T00:00:00Z");
 
     @Test
-    void createWithValidParametersReturnsAnActiveCareHome() {
+    void createWithValidArgumentsReturnsAnActiveCareHome() {
 
         var currentCareHome = CareHome.create(VALID_ID, VALID_NAME, VALID_CREATED_AT);
 
@@ -45,7 +45,7 @@ class CareHomeTest {
     }
 
     @Test
-    void recreateWithValidParametersReturnsAnActiveCareHome() {
+    void recreateWithValidArgumentsReturnsAnActiveCareHome() {
 
         var currentCareHome = CareHome.recreate(VALID_ID, VALID_NAME, true, VALID_CREATED_AT);
 
@@ -56,7 +56,7 @@ class CareHomeTest {
     }
 
     @Test
-    void recreateWithValidParametersReturnsAnInactiveCareHome() {
+    void recreateWithValidArgumentsReturnsAnInactiveCareHome() {
 
 
         var currentCareHome = CareHome.recreate(VALID_ID, VALID_NAME, false, VALID_CREATED_AT);
