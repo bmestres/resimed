@@ -105,7 +105,6 @@ public class ActiveUserAuthenticationIntegrationTest {
         var userAccountJpaEntity = new UserAccountJpaEntity(
                 this.id,
                 "valid@email.com",
-                "ValidPasswordHash",
                 Role.STAFF,
                 active,
                 createdAt,
