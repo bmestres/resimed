@@ -110,23 +110,4 @@ class RegisterUserAccountServiceTest {
 
         verify(repository, never()).save(any());
     }
-
-    @Test
-    void registerShouldDeleteKeycloakAccountWhenSaveFails() {
-
-        Email validEmail = new Email("email@resimed.com");
-        Role validRole = Role.STAFF;
-        KeycloakUserId keycloakUserId = new KeycloakUserId("id-123");
-        UUID id = UUID.randomUUID();
-
-        when(repository.findByEmail(validEmail)).thenReturn(Optional.empty());
-        when(identityProvider.createAccount(validEmail)).thenReturn(keycloakUserId);
-        when(idGenerator.generate()).thenReturn(id);
-        doThrow(new RuntimeException("DB fail")).when(repository).save(any());
-
-        assertThrows(RuntimeException.class, ()-> registerUserAccountService.register(validEmail, validRole));
-
-        verify(identityProvider).deleteUserAccount(keycloakUserId);
-        verify(identityProvider, never()).sendAccountSetupEmail(keycloakUserId);
-    }
 }

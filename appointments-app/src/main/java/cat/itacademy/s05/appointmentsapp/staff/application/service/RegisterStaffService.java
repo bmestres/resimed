@@ -10,7 +10,9 @@ import cat.itacademy.s05.appointmentsapp.staff.application.port.in.RegisterStaff
 import cat.itacademy.s05.appointmentsapp.staff.application.port.out.StaffRepository;
 import cat.itacademy.s05.appointmentsapp.staff.domain.Staff;
 import cat.itacademy.s05.appointmentsapp.staff.domain.StaffId;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -37,6 +39,7 @@ public class RegisterStaffService implements RegisterStaffUseCase {
     }
 
     @Override
+    @Transactional
     public StaffId register(RegisterStaffCommand registerStaffCommand) {
 
         if(!this.careHomeRepository.existsById(registerStaffCommand.careHomeId())) {
